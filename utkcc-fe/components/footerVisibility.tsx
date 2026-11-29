@@ -10,6 +10,7 @@ export default function FooterVisibility({
   const pathname = usePathname();
 
   if (pathname === '/contact' || pathname.startsWith('/contact/')) return null;
+  if (pathname === '/beta-login') return null;
 
   return (
     <footer id="footer" className="mt-auto">
