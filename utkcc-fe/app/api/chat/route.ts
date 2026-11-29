@@ -61,10 +61,15 @@ type Intent =
 
 type PromptPack = { ko: string[]; en: string[] };
 
-const DEFAULT_AI_MODEL = 'gpt-4.1-nano';
+// gpt-4.1-nano was shut down on Oct 23, 2026; gpt-5.6-luna is OpenAI's listed
+// replacement at about the same price. Check
+// https://developers.openai.com/api/docs/deprecations before changing it.
+const DEFAULT_AI_MODEL = 'gpt-5.6-luna';
+// Retired model names that may still be set in CHAT_AI_MODEL.
 const AI_MODEL_ALIASES: Record<string, string> = {
+  'gpt-4.1-nano': DEFAULT_AI_MODEL,
+  'gpt-5-nano': DEFAULT_AI_MODEL,
   'gpt-5.4-nano': DEFAULT_AI_MODEL,
-  'gpt-5.4-mini': 'gpt-4.1-mini',
 };
 
 function normalizeAiModel(model?: string) {
@@ -85,8 +90,7 @@ const AI_CAD_PER_USD = Number(process.env.CHAT_AI_CAD_PER_USD || 1.5);
 const AI_SOFT_REQUEST_LIMIT = Number(process.env.CHAT_AI_MONTHLY_REQUEST_LIMIT || 3500);
 
 const ESTIMATED_PRICING_USD_PER_1M: Record<string, { input: number; output: number }> = {
-  'gpt-4.1-nano': { input: 0.1, output: 0.4 },
-  'gpt-4.1-mini': { input: 0.4, output: 1.6 },
+  'gpt-5.6-luna': { input: 0.2, output: 1.2 },
 };
 
 type AiBudgetState = {
@@ -588,6 +592,9 @@ async function buildAiResponse(opts: {
       instructions: buildSystemPrompt(opts.lang),
       input: buildAiInput(opts),
       max_output_tokens: AI_MAX_OUTPUT_TOKENS,
+      // GPT-5 models reason by default, which would use up the small output
+      // budget before any answer is written. A FAQ bot doesn't need it.
+      reasoning: { effort: 'none' },
     });
 
     const answer = response.output_text?.trim();
