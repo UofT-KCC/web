@@ -14,15 +14,11 @@ import {
   InstagramIcon,
   PinIcon,
 } from './sponsorIcons';
+import { categoryDots } from './sponsorCategoryStyles';
+import SponsorsMap from './sponsorsMap';
 
 type Sponsor = (typeof sponsorData)[number];
 type Filter = SponsorCategory | 'all';
-
-const categoryDots: Record<SponsorCategory, string> = {
-  dining: 'bg-amber-400',
-  cafe: 'bg-rose-400',
-  bar: 'bg-indigo-400',
-};
 
 const filters: { key: Filter; label: string }[] = [
   { key: 'all', label: '전체' },
@@ -93,6 +89,8 @@ export default function SponsorsDirectory() {
           />
         ))}
       </div>
+
+      <SponsorsMap sponsors={visible} />
     </section>
   );
 }

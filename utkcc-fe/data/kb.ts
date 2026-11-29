@@ -1,3 +1,5 @@
+import { deptQnaList, qnaDepts } from './dept-qna-data';
+
 export type KBEntry = {
   id: string;
   title_ko: string;
@@ -8,7 +10,7 @@ export type KBEntry = {
   tags: string[];
 };
 
-export const UTKCC_KB: KBEntry[] = [
+const BASE_KB: KBEntry[] = [
   // ===== EVENTS =====
   {
     id: 'events-overview',
@@ -390,3 +392,20 @@ export const UTKCC_KB: KBEntry[] = [
     tags: ['utkcc', 'about', '소개'],
   },
 ];
+
+// Answered questions from the Contact page's department Q&A, so the chatbot
+// can answer the same things. They are only written in Korean.
+const deptQnaKB: KBEntry[] = deptQnaList.map((qna, i) => {
+  const label = qnaDepts.find(d => d.key === qna.dept)?.label ?? qna.dept;
+  return {
+    id: `dept-qna-${i}`,
+    title_ko: `${label}: ${qna.question}`,
+    title_en: `${label}: ${qna.question}`,
+    content_ko: qna.answer,
+    content_en: qna.answer,
+    url: '/contact',
+    tags: [qna.dept, label, 'q&a', 'faq', '질문', '부서', 'intern', '인턴'],
+  };
+});
+
+export const UTKCC_KB: KBEntry[] = [...BASE_KB, ...deptQnaKB];

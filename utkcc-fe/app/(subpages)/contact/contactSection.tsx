@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { SocialIcon, socialLinks } from '@/components/footerContactInfo';
 import ContactPanel, { topics } from './contactPanel';
@@ -9,6 +9,13 @@ import ContactPanel, { topics } from './contactPanel';
 export default function ContactSection() {
   const [activeId, setActiveId] = useState(topics[0].id);
   const active = topics.find(t => t.id === activeId) ?? topics[0];
+
+  // /contact#qna (or another topic id) opens that tab, so the chatbot and
+  // other pages can link straight to it.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (topics.some(t => t.id === id)) setActiveId(id);
+  }, []);
 
   return (
     <main className="mx-auto w-full max-w-6xl px-5 pb-24 pt-10 sm:px-6 lg:px-10 lg:pb-32 lg:pt-20">
