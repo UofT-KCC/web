@@ -657,6 +657,20 @@ html[data-navigating='done'] .navigation-progress {
 
 /* OSM's default colours are loud next to the site; tone the tiles down so the
    logo pins stand out. */
+.sponsor-map .leaflet-control-attribution {
+  /* Map credits: as small and quiet as Mapbox/OSM allow (must stay legible). */
+  margin: 0 6px 4px 0;
+  padding: 0;
+  background: transparent;
+  font-size: 9px;
+  line-height: 1.4;
+  color: rgb(148 163 184);
+}
+
+.sponsor-map .leaflet-control-attribution a {
+  color: inherit;
+}
+
 .sponsor-map .leaflet-tile-pane {
   filter: saturate(0.55) brightness(1.03);
 }
