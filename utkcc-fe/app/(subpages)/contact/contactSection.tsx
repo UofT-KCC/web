@@ -5,6 +5,13 @@ import Link from 'next/link';
 import { SocialIcon, socialLinks } from '@/components/footerContactInfo';
 import ContactPanel, { topics } from './contactPanel';
 
+// Only the channels people can actually message; YouTube and LinkedIn stay in
+// the footer.
+const dmChannels = [
+  { icon: 'instagram', handle: '@utkcc_' },
+  { icon: 'facebook', handle: 'UTKCC 그룹' },
+] as const;
+
 // Owns the selected recipient so the headline can follow the tab.
 export default function ContactSection() {
   const [activeId, setActiveId] = useState(topics[0].id);
@@ -49,21 +56,46 @@ export default function ContactSection() {
           <p className="text-xs font-semibold text-slate-500">
             이메일 대신 DM이 편하다면
           </p>
-          <ul className="mt-3 flex flex-wrap gap-2">
-            {socialLinks.map(social => (
-              <li key={social.label}>
-                <Link
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/70 px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:-translate-y-0.5 hover:border-kcc-theme/40 hover:text-kcc-theme focus:outline-none focus-visible:ring-4 focus-visible:ring-kcc-theme/20"
-                >
-                  <SocialIcon name={social.icon} />
-                  {social.label}
-                  <span className="sr-only">(새 탭에서 열림)</span>
-                </Link>
-              </li>
-            ))}
+          <ul className="mt-3 divide-y divide-slate-200/80 border-y border-slate-200/80">
+            {dmChannels.map(({ icon, handle }) => {
+              const social = socialLinks.find(link => link.icon === icon);
+              if (!social) return null;
+              return (
+                <li key={icon}>
+                  <Link
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-center gap-3 py-3 focus:outline-none focus-visible:ring-4 focus-visible:ring-[rgba(5,60,140,0.2)]"
+                  >
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#eef3fa] text-kcc-theme">
+                      <SocialIcon name={icon} className="h-[18px] w-[18px]" />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-sm font-semibold text-slate-900 transition-colors group-hover:text-kcc-theme">
+                        {social.label}
+                      </span>
+                      <span className="block text-xs text-slate-400">
+                        {handle}
+                      </span>
+                    </span>
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 20 20"
+                      className="h-4 w-4 shrink-0 text-slate-300 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-kcc-theme"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M6 14 14 6M7.5 6H14v6.5" />
+                    </svg>
+                    <span className="sr-only">(새 탭에서 열림)</span>
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </div>
       </div>

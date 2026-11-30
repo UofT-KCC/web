@@ -39,12 +39,13 @@ export default function DeptQna() {
       : deptDescriptions[dept.key]?.paragraphs[0];
 
   return (
-    <div className="mt-7 border-t border-slate-200/80 pt-6">
-      <p className="text-xs font-semibold text-slate-500">어느 부서가 궁금한가요?</p>
+    <div className="mt-7">
+      {/* Nine departments in an even 3 × 3 grid, so the picker never wraps
+          into a ragged second line. */}
       <div
         role="radiogroup"
         aria-label="부서"
-        className="mt-3 flex flex-wrap gap-1.5"
+        className="grid grid-cols-3 gap-1 rounded-2xl bg-slate-100/80 p-1"
       >
         {qnaDepts.map(({ key, label }) => {
           const selected = key === dept.key;
@@ -55,10 +56,10 @@ export default function DeptQna() {
               role="radio"
               aria-checked={selected}
               onClick={() => setDeptKey(key)}
-              className={`rounded-full px-3 py-1.5 text-xs font-semibold transition focus:outline-none focus-visible:ring-4 focus-visible:ring-[rgba(5,60,140,0.2)] ${
+              className={`rounded-xl px-2 py-2 text-xs font-semibold transition focus:outline-none focus-visible:ring-4 focus-visible:ring-[rgba(5,60,140,0.2)] sm:text-[13px] ${
                 selected
-                  ? 'bg-[#eef3fa] text-kcc-theme ring-1 ring-[rgba(5,60,140,0.3)]'
-                  : 'text-slate-500 ring-1 ring-slate-200 hover:text-kcc-theme hover:ring-[rgba(5,60,140,0.3)]'
+                  ? 'bg-white text-kcc-theme shadow-[0_1px_3px_rgba(15,23,42,0.12)]'
+                  : 'text-slate-500 hover:text-slate-800'
               }`}
             >
               {label}
@@ -68,55 +69,62 @@ export default function DeptQna() {
       </div>
 
       <div key={dept.key} className="animate-[contact-fade_300ms_ease-out]">
+        <div className="mt-7 flex items-baseline justify-between gap-4">
+          <h3 className="text-lg font-bold tracking-tight text-slate-950">
+            {dept.key === 'general' ? '공통 · 지원' : dept.label}
+          </h3>
+          {dept.key !== 'general' && (
+            <Link
+              href={`/executives#${deptSlug(dept.key)}`}
+              className="shrink-0 text-xs font-semibold text-kcc-theme underline-offset-2 hover:underline"
+            >
+              임원진 보기 →
+            </Link>
+          )}
+        </div>
         {intro && (
-          <p className="mt-5 break-keep text-sm leading-relaxed text-slate-600">
+          <p className="mt-1.5 break-keep text-[13px] leading-relaxed text-slate-500">
             {intro}
-            {dept.key !== 'general' && (
-              <>
-                {' '}
-                <Link
-                  href={`/executives#${dept.key.replace(/[^a-z0-9]+/gi, '-')}`}
-                  className="whitespace-nowrap font-semibold text-kcc-theme underline-offset-2 hover:underline"
-                >
-                  임원진 보기 →
-                </Link>
-              </>
-            )}
-          </p>
-        )}
-
-        <h3 className="mt-7 text-sm font-bold text-slate-900">
-          자주 묻는 질문
-        </h3>
-        {faqs.length > 0 ? (
-          <div className="mt-2 divide-y divide-slate-200/80 border-y border-slate-200/80">
-            {faqs.map(({ question, answer }) => (
-              <details key={question} className="group">
-                <summary className="flex cursor-pointer list-none items-start justify-between gap-4 py-4 text-sm font-semibold text-slate-900 transition hover:text-kcc-theme [&::-webkit-details-marker]:hidden">
-                  <span className="break-keep">{question}</span>
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 20 20"
-                    className="mt-0.5 h-4 w-4 shrink-0 fill-none text-slate-400 transition-transform duration-200 group-open:rotate-45"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                  >
-                    <path d="M10 4v12M4 10h12" strokeLinecap="round" />
-                  </svg>
-                </summary>
-                <p className="-mt-1 whitespace-pre-line break-keep pb-4 text-sm leading-relaxed text-slate-600">
-                  {answer}
-                </p>
-              </details>
-            ))}
-          </div>
-        ) : (
-          <p className="mt-2 rounded-xl bg-slate-50 px-4 py-3.5 text-sm text-slate-500">
-            아직 답변된 질문이 없어요. 첫 질문을 남겨주세요.
           </p>
         )}
 
         <QuestionForm deptLabel={dept.label} />
+
+        <div className="mt-9">
+          <h4 className="flex items-center gap-2 text-sm font-bold text-slate-900">
+            자주 묻는 질문
+            <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold tabular-nums text-slate-500">
+              {faqs.length}
+            </span>
+          </h4>
+          {faqs.length > 0 ? (
+            <div className="mt-2 divide-y divide-slate-200/80 border-t border-slate-200/80">
+              {faqs.map(({ question, answer }) => (
+                <details key={question} className="group">
+                  <summary className="flex cursor-pointer list-none items-start justify-between gap-4 py-4 text-sm font-semibold text-slate-900 transition hover:text-kcc-theme [&::-webkit-details-marker]:hidden">
+                    <span className="break-keep">{question}</span>
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 20 20"
+                      className="mt-0.5 h-4 w-4 shrink-0 fill-none text-slate-400 transition-transform duration-200 group-open:rotate-45"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                    >
+                      <path d="M10 4v12M4 10h12" strokeLinecap="round" />
+                    </svg>
+                  </summary>
+                  <p className="-mt-1 whitespace-pre-line break-keep pb-4 text-sm leading-relaxed text-slate-600">
+                    {answer}
+                  </p>
+                </details>
+              ))}
+            </div>
+          ) : (
+            <p className="mt-2 break-keep text-[13px] text-slate-400">
+              아직 답변된 질문이 없어요. 첫 질문을 남겨주세요.
+            </p>
+          )}
+        </div>
       </div>
     </div>
   );
@@ -159,7 +167,7 @@ function QuestionForm({ deptLabel }: { deptLabel: string }) {
     return (
       <div
         role="status"
-        className="mt-7 rounded-xl bg-[#eef3fa] px-5 py-5 text-sm text-slate-700"
+        className="mt-5 rounded-2xl bg-[#eef3fa] px-5 py-5 text-sm text-slate-700"
       >
         <p className="font-semibold text-kcc-theme">질문이 전달됐어요.</p>
         <p className="mt-1 break-keep leading-relaxed">
@@ -177,40 +185,40 @@ function QuestionForm({ deptLabel }: { deptLabel: string }) {
   }
 
   return (
-    <form onSubmit={submit} className="mt-7">
-      <label
-        htmlFor="dept-question"
-        className="text-sm font-bold text-slate-900"
-      >
+    <form onSubmit={submit} className="mt-5">
+      <label htmlFor="dept-question" className="sr-only">
         {deptLabel}에 익명으로 질문하기
       </label>
-      <textarea
-        id="dept-question"
-        value={question}
-        onChange={event => setQuestion(event.target.value)}
-        maxLength={MAX_LENGTH}
-        rows={4}
-        disabled={!formReady}
-        placeholder="예: 인턴은 어떤 일을 하나요? 지원할 때 준비하면 좋은 게 있나요?"
-        className="mt-2 block w-full resize-none rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm leading-relaxed text-slate-900 placeholder:text-slate-400 focus:border-[rgba(5,60,140,0.5)] focus:outline-none focus:ring-4 focus:ring-[rgba(5,60,140,0.1)] disabled:cursor-not-allowed disabled:bg-slate-50"
-      />
-      <div className="mt-3 flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="break-keep text-xs leading-relaxed text-slate-400">
-          {formReady
-            ? '이름이나 이메일은 받지 않아요. 답변은 이 페이지에 공개되니 개인정보는 적지 말아주세요.'
-            : '질문 받기를 준비하고 있어요. 조금만 기다려주세요.'}
-        </p>
-        <div className="flex shrink-0 items-center gap-3 self-end sm:self-auto">
-          <span className="text-xs tabular-nums text-slate-400">
-            {question.length}/{MAX_LENGTH}
-          </span>
-          <button
-            type="submit"
-            disabled={!formReady || trimmed.length < 5 || status === 'sending'}
-            className="rounded-full bg-kcc-theme px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-kcc-theme-darker focus:outline-none focus-visible:ring-4 focus-visible:ring-[rgba(5,60,140,0.25)] disabled:cursor-not-allowed disabled:bg-slate-300"
-          >
-            {status === 'sending' ? '보내는 중…' : '익명으로 보내기'}
-          </button>
+      {/* One composer box: the note, counter and send button sit inside it. */}
+      <div className="rounded-2xl border border-slate-200 bg-white transition focus-within:border-[rgba(5,60,140,0.45)] focus-within:ring-4 focus-within:ring-[rgba(5,60,140,0.08)]">
+        <textarea
+          id="dept-question"
+          value={question}
+          onChange={event => setQuestion(event.target.value)}
+          maxLength={MAX_LENGTH}
+          rows={3}
+          disabled={!formReady}
+          placeholder="궁금한 점을 자유롭게 남겨주세요"
+          className="block w-full resize-none rounded-t-2xl border-0 bg-transparent px-4 pb-2 pt-3.5 text-sm leading-relaxed text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-0 disabled:cursor-not-allowed"
+        />
+        <div className="flex items-center justify-between gap-3 px-3 pb-3 pl-4">
+          <p className="min-w-0 break-keep text-[11px] leading-snug text-slate-400">
+            {formReady
+              ? '이름·이메일은 받지 않아요. 개인정보는 적지 말아주세요.'
+              : '질문 받기를 준비하고 있어요.'}
+          </p>
+          <div className="flex shrink-0 items-center gap-2.5">
+            <span className="text-[11px] tabular-nums text-slate-400">
+              {question.length}/{MAX_LENGTH}
+            </span>
+            <button
+              type="submit"
+              disabled={!formReady || trimmed.length < 5 || status === 'sending'}
+              className="rounded-full bg-kcc-theme px-4 py-2 text-xs font-semibold text-white transition hover:bg-kcc-theme-darker focus:outline-none focus-visible:ring-4 focus-visible:ring-[rgba(5,60,140,0.25)] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400"
+            >
+              {status === 'sending' ? '보내는 중…' : '보내기'}
+            </button>
+          </div>
         </div>
       </div>
       {status === 'error' && (
