@@ -12,12 +12,32 @@ type MappedSponsor = Sponsor & { lat: number; lng: number };
 const hasCoords = (sponsor: Sponsor): sponsor is MappedSponsor =>
   typeof sponsor.lat === 'number' && typeof sponsor.lng === 'number';
 
-// Standard OpenStreetMap tiles: free, no API key or billing. Their usage
-// policy only asks for the attribution below and a normal browser Referer,
-// which is fine for a club site's traffic. (CARTO's basemaps now need a key.)
-const TILE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
-const TILE_ATTRIBUTION =
-  '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+// Mapbox tiles when NEXT_PUBLIC_MAPBOX_TOKEN is set (a public "pk." token;
+// restrict it to the site's domains in the Mapbox account). Without it, the
+// map falls back to standard OpenStreetMap tiles, which need no key.
+// NEXT_PUBLIC_MAPBOX_STYLE picks another Mapbox style, e.g. mapbox/streets-v12.
+const MAPBOX_TOKEN = process.env.NEXT_PUBLIC_MAPBOX_TOKEN;
+const MAPBOX_STYLE = process.env.NEXT_PUBLIC_MAPBOX_STYLE || 'mapbox/light-v11';
+
+const tiles = MAPBOX_TOKEN
+  ? {
+      url: `https://api.mapbox.com/styles/v1/${MAPBOX_STYLE}/tiles/512/{z}/{x}/{y}@2x?access_token=${MAPBOX_TOKEN}`,
+      options: {
+        attribution:
+          '&copy; <a href="https://www.mapbox.com/about/maps/">Mapbox</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> <a href="https://www.mapbox.com/map-feedback/">Improve this map</a>',
+        tileSize: 512,
+        zoomOffset: -1,
+        maxZoom: 20,
+      },
+    }
+  : {
+      url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+      options: {
+        attribution:
+          '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        maxZoom: 19,
+      },
+    };
 
 // Pins shrink as the map zooms out so the Church & Wellesley cluster stays
 // readable. Applied through --pin-scale on the map container.
@@ -190,10 +210,7 @@ export default function SponsorsMap({ sponsors }: { sponsors: Sponsor[] }) {
         tapTolerance: 20,
       });
       L.control.zoom({ position: 'topright' }).addTo(map);
-      L.tileLayer(TILE_URL, {
-        attribution: TILE_ATTRIBUTION,
-        maxZoom: 19,
-      }).addTo(map);
+      L.tileLayer(tiles.url, tiles.options).addTo(map);
 
       // Wheel zoom only after the visitor clicks into the map, so scrolling
       // past it never gets hijacked.
