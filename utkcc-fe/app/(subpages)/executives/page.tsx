@@ -68,24 +68,44 @@ export default function Executives() {
                 </div>
               )}
 
-              <div className="mt-8 space-y-6 lg:space-y-8">
-                {groupByRole(members).map(row => (
-                  <div
-                    key={row[0].id}
-                    className="mx-auto flex flex-wrap justify-center gap-3 lg:gap-4"
-                    style={{ maxWidth: rowMaxWidth(row.length) }}
-                  >
-                    {getDeptExecCells(row, true).map(cell => (
-                      <div
-                        key={cell.key}
-                        className="w-full max-w-[360px] sm:w-[360px]"
-                      >
-                        {cell}
-                      </div>
-                    ))}
-                  </div>
-                ))}
-              </div>
+              {portraitDepts.has(dept) ? (
+                <div className="mt-8 space-y-8 lg:mt-10 lg:space-y-12">
+                  {groupByRole(members).map(row => (
+                    <div
+                      key={row[0].id}
+                      className="mx-auto flex max-w-[1032px] flex-wrap justify-center gap-x-3 gap-y-7 sm:gap-x-6 lg:gap-y-10"
+                    >
+                      {getDeptExecCells(row, 'portrait').map(cell => (
+                        <div
+                          key={cell.key}
+                          className="w-[calc(50%-6px)] sm:w-[220px] lg:w-[240px]"
+                        >
+                          {cell}
+                        </div>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="mt-8 space-y-6 lg:space-y-8">
+                  {groupByRole(members).map(row => (
+                    <div
+                      key={row[0].id}
+                      className="mx-auto flex flex-wrap justify-center gap-3 lg:gap-4"
+                      style={{ maxWidth: rowMaxWidth(row.length) }}
+                    >
+                      {getDeptExecCells(row, 'badge').map(cell => (
+                        <div
+                          key={cell.key}
+                          className="w-full max-w-[360px] sm:w-[360px]"
+                        >
+                          {cell}
+                        </div>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              )}
             </section>
           );
         })}
@@ -97,6 +117,10 @@ export default function Executives() {
 // Members sit in one centred row per role, so an odd number of directors or a
 // lone intern lines up in the middle instead of trailing off to the left.
 const roleOrder = ['president', 'director', 'manager', 'intern'];
+
+// Trying a plain photo-on-top portrait for these departments; the rest keep
+// the ID badge.
+const portraitDepts = new Set(['academics', 'corporate relations']);
 
 // Members show as landscape ID badges. A role with more than three people
 // splits into even rows (4 → 2 + 2, 5 → 3 + 2) instead of leaving one
