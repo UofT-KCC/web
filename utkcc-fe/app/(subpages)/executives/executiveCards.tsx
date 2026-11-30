@@ -89,13 +89,13 @@ async function ExecutiveCell({
             )}
           </div>
         </div>
-        <div className="relative mb-8 mr-5 mt-5 w-[128px] shrink-0 overflow-hidden rounded-xl bg-gray-100">
+        <div className="relative w-[150px] shrink-0 overflow-hidden bg-gray-100">
           {imageSrc ? (
             <Image
               alt={`${name} executive headshot`}
               src={imageSrc}
               fill={true}
-              sizes="128px"
+              sizes="150px"
               className="border-0 object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
               key={id}
             />
