@@ -44,6 +44,7 @@ export default function Executives() {
           // The presidents' entry is a general intro, not about the
           // presidents themselves, so that section shows only its members.
           const description = i === 0 ? undefined : deptDescriptions[dept];
+          const compact = members.length <= compactMax;
 
           return (
             <section
@@ -68,16 +69,30 @@ export default function Executives() {
                 </div>
               )}
 
-              <div className="mt-8 space-y-6 lg:mt-10 lg:space-y-8">
+              <div
+                className={
+                  compact
+                    ? 'mt-8 space-y-3 lg:mt-8'
+                    : 'mt-8 space-y-6 lg:mt-10 lg:space-y-8'
+                }
+              >
                 {groupByRole(members).map(row => (
                   <div
                     key={row[0].id}
-                    className="flex flex-wrap justify-center gap-x-3 gap-y-6 sm:gap-x-5 lg:gap-x-6 lg:gap-y-8"
+                    className={
+                      compact
+                        ? 'flex flex-wrap justify-center gap-3 lg:gap-4'
+                        : 'flex flex-wrap justify-center gap-x-3 gap-y-6 sm:gap-x-5 lg:gap-x-6 lg:gap-y-8'
+                    }
                   >
-                    {getDeptExecCells(row).map(cell => (
+                    {getDeptExecCells(row, compact, label).map(cell => (
                       <div
                         key={cell.key}
-                        className="w-[calc(50%-6px)] sm:w-[200px] lg:w-[220px]"
+                        className={
+                          compact
+                            ? 'w-full max-w-[340px] sm:w-[330px]'
+                            : 'w-[calc(50%-6px)] sm:w-[200px] lg:w-[220px]'
+                        }
                       >
                         {cell}
                       </div>
@@ -95,10 +110,11 @@ export default function Executives() {
 
 // Members sit in one centred row per role, so an odd number of directors or a
 // lone intern lines up in the middle instead of trailing off to the left.
-// Small departments go on a single row (still in role order) so the whole
-// team fits on one laptop screen without scrolling.
 const roleOrder = ['president', 'director', 'manager', 'intern'];
-const singleRowMax = 4;
+
+// Departments this small use the compact ID-badge card, so the whole
+// team fits on one laptop screen without scrolling.
+const compactMax = 4;
 
 function roleRank(position: string) {
   const role = position.toLowerCase();
@@ -112,10 +128,9 @@ function groupByRole(members: ExecInfo[]) {
     const rank = roleRank(member.position);
     rows.set(rank, [...(rows.get(rank) ?? []), member]);
   });
-  const byRole = Array.from(rows.keys())
+  return Array.from(rows.keys())
     .sort((a, b) => a - b)
     .map(rank => rows.get(rank) as ExecInfo[]);
-  return members.length <= singleRowMax ? [byRole.flat()] : byRole;
 }
 
 function deptAnchor(dept: string) {
