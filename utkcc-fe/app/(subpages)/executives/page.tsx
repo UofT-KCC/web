@@ -50,7 +50,7 @@ export default function Executives() {
               key={dept}
               id={id}
               aria-labelledby={`${id}-title`}
-              className="scroll-mt-[calc(132px+env(safe-area-inset-top))] py-12 text-center lg:scroll-mt-[140px] lg:py-20"
+              className="scroll-mt-[calc(124px+env(safe-area-inset-top))] pb-12 pt-10 text-center lg:scroll-mt-[132px] lg:pb-16 lg:pt-12"
             >
               <h2
                 id={`${id}-title`}
@@ -68,7 +68,7 @@ export default function Executives() {
                 </div>
               )}
 
-              <div className="mt-8 space-y-6 lg:mt-12 lg:space-y-8">
+              <div className="mt-8 space-y-6 lg:mt-10 lg:space-y-8">
                 {groupByRole(members).map(row => (
                   <div
                     key={row[0].id}
@@ -95,7 +95,10 @@ export default function Executives() {
 
 // Members sit in one centred row per role, so an odd number of directors or a
 // lone intern lines up in the middle instead of trailing off to the left.
+// Small departments go on a single row (still in role order) so the whole
+// team fits on one laptop screen without scrolling.
 const roleOrder = ['president', 'director', 'manager', 'intern'];
+const singleRowMax = 4;
 
 function roleRank(position: string) {
   const role = position.toLowerCase();
@@ -109,9 +112,10 @@ function groupByRole(members: ExecInfo[]) {
     const rank = roleRank(member.position);
     rows.set(rank, [...(rows.get(rank) ?? []), member]);
   });
-  return Array.from(rows.keys())
+  const byRole = Array.from(rows.keys())
     .sort((a, b) => a - b)
     .map(rank => rows.get(rank) as ExecInfo[]);
+  return members.length <= singleRowMax ? [byRole.flat()] : byRole;
 }
 
 function deptAnchor(dept: string) {
