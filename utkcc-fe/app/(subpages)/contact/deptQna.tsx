@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { FormEvent, useState } from 'react';
+import { FormEvent, useEffect, useState } from 'react';
 import { deptDescriptions } from '@/data/executives-data';
 import {
   deptQnaList,
@@ -23,6 +23,14 @@ const formReady = Boolean(
  */
 export default function DeptQna() {
   const [deptKey, setDeptKey] = useState(qnaDepts[0].key);
+
+  // /contact?dept=<slug>#qna opens on that department, so each section of
+  // the executives page can link to its own Q&A.
+  useEffect(() => {
+    const slug = new URLSearchParams(window.location.search).get('dept');
+    const match = qnaDepts.find(d => deptSlug(d.key) === slug);
+    if (match) setDeptKey(match.key);
+  }, []);
   const dept = qnaDepts.find(d => d.key === deptKey) ?? qnaDepts[0];
   const faqs = deptQnaList.filter(qna => qna.dept === dept.key);
   const intro =
@@ -112,6 +120,10 @@ export default function DeptQna() {
       </div>
     </div>
   );
+}
+
+function deptSlug(key: string) {
+  return key.replace(/[^a-z0-9]+/gi, '-').toLowerCase();
 }
 
 function QuestionForm({ deptLabel }: { deptLabel: string }) {
