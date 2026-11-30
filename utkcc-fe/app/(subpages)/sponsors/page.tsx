@@ -56,22 +56,21 @@ export default function Sponsors() {
             이용 방법
           </h2>
 
-          {/* Three equal columns with a 16px gap, and each arrow sits halfway
-              between two icons. On phones the steps are centred, so that's the
-              column boundary (100% + 8px). From sm up they're left-aligned with
-              40px icons: (40px + 100% + 16px) / 2 = 50% + 28px. */}
+          {/* Three equal columns with a 16px gap. Each step is centred in its
+              column, so the arrow between two icons sits on the column
+              boundary (100% + 8px). */}
           <ol className="mt-3 grid grid-cols-3 gap-4">
             {steps.map(({ Icon, title, hint }, i) => {
               const isLast = i === steps.length - 1;
               return (
                 <li
                   key={title}
-                  className="relative flex flex-col items-center gap-2 text-center sm:items-start sm:gap-2.5 sm:text-left"
+                  className="relative flex flex-col items-center gap-2 text-center sm:gap-2.5"
                 >
                   {!isLast && (
                     <span
                       aria-hidden="true"
-                      className="absolute left-[calc(100%+8px)] top-3 -translate-x-1/2 text-slate-800 sm:left-[calc(50%+28px)]"
+                      className="absolute left-[calc(100%+8px)] top-3 -translate-x-1/2 text-slate-800"
                     >
                       <ChevronRightIcon />
                     </span>

@@ -158,7 +158,7 @@ function SponsorDetailCard({
                   fill
                   sizes="(min-width: 640px) 112px, 88px"
                   priority={priority}
-                  className="object-cover transition duration-500 ease-out group-hover:scale-[1.04]"
+                  className="object-cover transition duration-500 ease-out [@media(hover:hover)]:group-hover:scale-[1.04]"
                 />
               </div>
 

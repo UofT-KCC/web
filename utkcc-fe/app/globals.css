@@ -294,6 +294,14 @@ html[data-navigating='done'] .navigation-progress {
   transition: transform 0.3s ease-out;
 }
 
+/* Phones paint a translucent (often blue) highlight over a tapped clickable
+   area; on the ticket it flashed across the card as the flip started. */
+.sponsor-face,
+.sponsor-face a,
+.sponsor-face button {
+  -webkit-tap-highlight-color: transparent;
+}
+
 .sponsor-face {
   border-radius: 0.5rem;
   box-shadow: 0 10px 18px -6px rgba(5, 60, 140, 0.1);
