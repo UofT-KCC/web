@@ -5,11 +5,17 @@
  * @description
  * Contact 페이지 "부서별 Q&A" 탭의 데이터.
  *
- * 1. 익명 질문은 Google Form으로 들어갑니다 (아래 deptQuestionForm).
- *    폼 응답 시트에서 새 질문을 확인하세요.
- * 2. 답한 질문은 deptQnaList에 추가하면 해당 부서 FAQ에 공개되고,
- *    UTKCC 챗봇도 같은 내용을 참고해 답합니다.
- *    질문자가 적은 개인정보(이름, 연락처 등)는 지우고 올려주세요.
+ * 흐름:
+ * 1. 방문자가 익명으로 질문 → Google Form → 폼에 연결된 Google 시트에 쌓임
+ * 2. 시트의 Apps Script가 그 부서 디렉에게 이메일로 알림
+ *    (스크립트: scripts/dept-qna-notify.gs)
+ * 3. 디렉이 시트의 "답변" 칸에 답을 적고 "공개"에 체크
+ * 4. 사이트가 "공개" 탭을 읽어서 5분 안에 해당 부서 FAQ에 자동으로 보여줌
+ *    (코드 수정이나 배포 필요 없음)
+ *
+ * 질문자가 적은 개인정보(이름, 연락처 등)는 답변을 공개하기 전에 지워주세요.
+ * 아래 deptQnaList에 직접 적은 질문도 함께 보여집니다 (UTKCC 챗봇은 현재
+ * deptQnaList만 참고합니다).
  */
 
 /**
@@ -29,6 +35,26 @@ export const deptQuestionForm = {
   action: '', // 예: 'https://docs.google.com/forms/d/e/XXXX/formResponse'
   departmentEntry: '', // 예: 'entry.123456789'
   questionEntry: '', // 예: 'entry.987654321'
+};
+
+/**
+ * 디렉들이 공개한 답변을 읽어올 Google 시트 (CSV로 웹에 게시한 "공개" 탭).
+ *
+ * 설정 방법 (폼 응답 시트에서):
+ * 1. 응답 탭 오른쪽 빈 칸에 열 두 개를 추가합니다:
+ *    D열 "답변", E열 "공개" (E열은 삽입 → 체크박스).
+ *    (A 타임스탬프, B 부서, C 질문이 폼에서 자동으로 채워집니다.)
+ * 2. 새 탭 "공개"를 만들고 A1에 아래 수식을 넣습니다.
+ *    (응답 탭 이름이 다르면 '설문지 응답 시트1' 부분을 바꿔주세요.)
+ *    =QUERY('설문지 응답 시트1'!B:E, "select B, C, D where E = true", 1)
+ * 3. 파일 → 공유 → 웹에 게시 → "공개" 탭만 고르고 형식은 CSV → 게시.
+ *    나온 링크를 아래 csvUrl에 넣어주세요.
+ *    "공개" 탭만 게시하므로 답하지 않은 질문은 밖으로 나가지 않습니다.
+ *
+ * csvUrl이 비어 있으면 아래 deptQnaList만 보여집니다.
+ */
+export const deptQnaSheet = {
+  csvUrl: '', // 예: 'https://docs.google.com/spreadsheets/d/e/XXXX/pub?gid=123&single=true&output=csv'
 };
 
 /** Q&A 탭에서 고를 수 있는 부서. key는 executives-data의 deptList와 같습니다. */

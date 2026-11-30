@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { SocialIcon, socialLinks } from '@/components/footerContactInfo';
+import type { DeptQna } from '@/data/dept-qna-data';
 import ContactPanel, { topics } from './contactPanel';
 
 // Only the channels people can actually message; YouTube and LinkedIn stay in
@@ -13,7 +14,7 @@ const dmChannels = [
 ] as const;
 
 // Owns the selected recipient so the headline can follow the tab.
-export default function ContactSection() {
+export default function ContactSection({ qnaList }: { qnaList: DeptQna[] }) {
   const [activeId, setActiveId] = useState(topics[0].id);
   const active = topics.find(t => t.id === activeId) ?? topics[0];
 
@@ -48,7 +49,11 @@ export default function ContactSection() {
         </header>
 
         <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
-          <ContactPanel activeId={activeId} onSelect={setActiveId} />
+          <ContactPanel
+            activeId={activeId}
+            onSelect={setActiveId}
+            qnaList={qnaList}
+          />
         </div>
 
         {/* other channels: below the panel on mobile, under the intro on desktop */}

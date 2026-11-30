@@ -11,6 +11,7 @@ import {
   joinMemberShipLink,
 } from '@/data/change-annually-data';
 import { execData } from '@/data/executives-data';
+import type { DeptQna as DeptQnaItem } from '@/data/dept-qna-data';
 import DeptQna from './deptQna';
 
 type Contact = {
@@ -93,9 +94,11 @@ export const topics: Topic[] = [
 export default function ContactPanel({
   activeId,
   onSelect: setActiveId,
+  qnaList,
 }: {
   activeId: string;
   onSelect: (id: string) => void;
+  qnaList: DeptQnaItem[];
 }) {
   const active = topics.find(t => t.id === activeId) ?? topics[0];
 
@@ -145,7 +148,7 @@ export default function ContactPanel({
         </p>
 
         {active.id === 'qna' ? (
-          <DeptQna />
+          <DeptQna qnaList={qnaList} />
         ) : (
           <ul className="mt-7 divide-y divide-slate-200/80 border-t border-slate-200/80">
             {active.contacts.map(contact => (

@@ -4,9 +4,9 @@ import Link from 'next/link';
 import { FormEvent, useEffect, useState } from 'react';
 import { deptDescriptions } from '@/data/executives-data';
 import {
-  deptQnaList,
   deptQuestionForm,
   qnaDepts,
+  type DeptQna as DeptQnaItem,
 } from '@/data/dept-qna-data';
 
 const MAX_LENGTH = 500;
@@ -18,10 +18,11 @@ const formReady = Boolean(
 
 /**
  * Per-department FAQ with an anonymous question box. Questions go to a Google
- * Form (no name or email is collected); answered ones are added to
- * data/dept-qna-data.ts and show up here.
+ * Form (no name or email is collected). Answers come from
+ * data/dept-qna-data.ts and from the rows directors publish in the form's
+ * Google Sheet (see lib/deptQnaSheet.ts).
  */
-export default function DeptQna() {
+export default function DeptQna({ qnaList }: { qnaList: DeptQnaItem[] }) {
   const [deptKey, setDeptKey] = useState(qnaDepts[0].key);
 
   // /contact?dept=<slug>#qna opens on that department, so each section of
@@ -32,7 +33,7 @@ export default function DeptQna() {
     if (match) setDeptKey(match.key);
   }, []);
   const dept = qnaDepts.find(d => d.key === deptKey) ?? qnaDepts[0];
-  const faqs = deptQnaList.filter(qna => qna.dept === dept.key);
+  const faqs = qnaList.filter(qna => qna.dept === dept.key);
   const intro =
     dept.key === 'general'
       ? '지원 시기나 방법처럼 특정 부서에 정해지지 않은 질문은 여기에 남겨주세요.'
