@@ -211,6 +211,9 @@ export default function SponsorsMap({ sponsors }: { sponsors: Sponsor[] }) {
       });
       L.control.zoom({ position: 'topright' }).addTo(map);
       L.tileLayer(tiles.url, tiles.options).addTo(map);
+      // Drop Leaflet's own credit link; the Mapbox/OpenStreetMap credits, which
+      // their terms require, stay.
+      map.attributionControl.setPrefix(false);
 
       // Wheel zoom only after the visitor clicks into the map, so scrolling
       // past it never gets hijacked.
