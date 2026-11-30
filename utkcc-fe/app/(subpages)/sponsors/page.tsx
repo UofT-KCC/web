@@ -53,7 +53,7 @@ export default function Sponsors() {
         >
           <h2
             id="sponsor-guide-title"
-            className="text-center text-[11px] font-bold tracking-[0.14em] text-slate-900 sm:text-left"
+            className="text-center text-[11px] font-bold tracking-[0.14em] text-slate-900 sm:pl-4 sm:text-left"
           >
             이용 방법
           </h2>
