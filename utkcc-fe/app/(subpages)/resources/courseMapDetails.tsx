@@ -53,7 +53,7 @@ export default function CourseMapDetails({
     >
       <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)] lg:gap-16">
         <figure className="mx-auto w-full max-w-[440px]">
-          <div className="relative overflow-hidden rounded-md bg-white shadow-[0_30px_60px_-28px_rgba(3,40,100,.4)] ring-1 ring-black/10">
+          <div className="relative overflow-hidden rounded-md bg-white ring-1 ring-black/10">
             <Image
               src="/assets/images/resources/course-map-rsm100.jpg"
               alt="RSM100 코스맵 샘플 페이지"
