@@ -85,12 +85,12 @@ export default function Executives() {
                         : 'flex flex-wrap justify-center gap-x-3 gap-y-6 sm:gap-x-5 lg:gap-x-6 lg:gap-y-8'
                     }
                   >
-                    {getDeptExecCells(row, compact, label).map(cell => (
+                    {getDeptExecCells(row, compact).map(cell => (
                       <div
                         key={cell.key}
                         className={
                           compact
-                            ? 'w-full max-w-[340px] sm:w-[330px]'
+                            ? 'w-full max-w-[360px] sm:w-[360px]'
                             : 'w-[calc(50%-6px)] sm:w-[200px] lg:w-[220px]'
                         }
                       >

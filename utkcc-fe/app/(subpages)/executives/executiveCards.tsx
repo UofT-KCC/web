@@ -44,16 +44,15 @@ async function ExecutiveCell({
   intro,
   id,
   compact = false,
-  deptLabel = '',
-}: ExecInfo & { compact?: boolean; deptLabel?: string }) {
+}: ExecInfo & { compact?: boolean }) {
   // const blurImageUrl = await getBase64(getURL(imageSrc));
 
-  // Small departments: a landscape staff ID badge, so a whole team (one row
-  // per role) fits on a laptop screen.
+  // Small departments: a landscape staff ID badge so a whole team (one row per
+  // role) fits on a laptop screen. The section heading names the department.
   if (compact) {
     return (
-      <article className="group relative flex h-[190px] overflow-hidden rounded-2xl border border-gray-200/80 bg-white text-left shadow-[0_10px_26px_-12px_rgba(5,60,140,0.22)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_32px_-14px_rgba(5,60,140,0.3)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-        <div className="flex min-w-0 flex-1 flex-col px-5 pb-7 pt-4">
+      <article className="group relative flex h-[210px] overflow-hidden rounded-2xl border border-gray-200/80 bg-white text-left shadow-[0_10px_26px_-12px_rgba(5,60,140,0.22)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_32px_-14px_rgba(5,60,140,0.3)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+        <div className="flex min-w-0 flex-1 flex-col px-6 pb-8 pt-5">
           <div className="flex items-center gap-1.5">
             <Image
               src={SmallLogoImage}
@@ -66,8 +65,8 @@ async function ExecutiveCell({
               UTKCC
             </span>
           </div>
-          <div className="mt-3">
-            <div className="text-[22px] font-bold leading-tight tracking-[0.18em] text-black">
+          <div className="mt-3.5">
+            <div className="text-2xl font-bold leading-tight tracking-[0.18em] text-black">
               {name}
             </div>
             <div
@@ -78,10 +77,7 @@ async function ExecutiveCell({
               {formatPosition(position)}
             </div>
             <div className="mt-2.5 h-px w-12 bg-kcc-theme/70" />
-            <div className="mt-2 truncate text-xs font-semibold capitalize text-slate-700">
-              {deptLabel}
-            </div>
-            <div className="mt-0.5 line-clamp-2 text-[11px] capitalize leading-snug text-kcc-gray/60">
+            <div className="mt-2.5 line-clamp-2 text-xs capitalize leading-snug text-kcc-gray/60">
               {program}
             </div>
             {intro !== undefined && intro.length !== 0 && (
@@ -93,13 +89,13 @@ async function ExecutiveCell({
             )}
           </div>
         </div>
-        <div className="relative mb-7 mr-4 mt-4 w-[116px] shrink-0 overflow-hidden rounded-xl bg-gray-100">
+        <div className="relative mb-8 mr-5 mt-5 w-[128px] shrink-0 overflow-hidden rounded-xl bg-gray-100">
           {imageSrc ? (
             <Image
               alt={`${name} executive headshot`}
               src={imageSrc}
               fill={true}
-              sizes="116px"
+              sizes="128px"
               className="border-0 object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
               key={id}
             />
@@ -194,17 +190,12 @@ function getRoleClass(position: string) {
   return 'font-bold text-kcc-gray/80';
 }
 
-export function getDeptExecCells(
-  deptExecList: ExecInfo[],
-  compact = false,
-  deptLabel = '',
-) {
+export function getDeptExecCells(deptExecList: ExecInfo[], compact = false) {
   return deptExecList.map(
     ({ imageSrc, name, position, program, intro, id }) => (
       <ExecutiveCell
         key={id}
         compact={compact}
-        deptLabel={deptLabel}
         imageSrc={imageSrc}
         name={name}
         position={position}
