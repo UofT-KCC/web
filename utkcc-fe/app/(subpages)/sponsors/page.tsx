@@ -16,6 +16,8 @@ export const metadata: Metadata = {
 };
 
 // Kept short so each hint fits on one line inside a third of the guide card.
+// Hints hide on small laptops (1280-1400px), where the card sits beside the
+// heading and is too narrow for them.
 const steps = [
   {
     Icon: MemberCardIcon,
@@ -33,7 +35,7 @@ const steps = [
 export default function Sponsors() {
   return (
     <div className="w-full px-1 lg:px-0">
-      <header className="grid items-end gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16">
+      <header className="grid items-end gap-8 xl:grid-cols-[auto_minmax(0,1fr)] xl:gap-16">
         <div>
           <p className="text-lg font-bold capitalize text-kcc-theme lg:text-xl">
             Sponsors
@@ -47,7 +49,7 @@ export default function Sponsors() {
 
         <section
           aria-labelledby="sponsor-guide-title"
-          className="max-w-xl rounded-lg bg-white px-5 py-4 shadow-[0_16px_42px_-32px_rgba(5,60,140,0.5)] ring-1 ring-slate-200/70"
+          className="w-full max-w-xl rounded-lg bg-white px-5 py-4 xl:justify-self-end shadow-[0_16px_42px_-32px_rgba(5,60,140,0.5)] ring-1 ring-slate-200/70"
         >
           <h2
             id="sponsor-guide-title"
@@ -88,10 +90,10 @@ export default function Sponsors() {
                     <span className="block text-[10px] font-bold tracking-[0.16em] text-slate-900">
                       STEP {i + 1}
                     </span>
-                    <span className="mt-0.5 block break-keep text-[13px] font-bold leading-snug text-slate-900 sm:text-sm lg:text-[15px]">
+                    <span className="mt-0.5 block break-keep text-[13px] font-bold leading-snug text-slate-900 sm:text-sm min-[1400px]:text-[15px]">
                       {title}
                     </span>
-                    <span className="mt-0.5 hidden break-keep text-xs leading-snug text-slate-500 sm:block">
+                    <span className="mt-0.5 hidden whitespace-nowrap text-xs leading-snug text-slate-500 sm:block xl:hidden min-[1400px]:block">
                       {hint}
                     </span>
                   </span>
