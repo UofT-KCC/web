@@ -79,11 +79,11 @@ function pinElement(sponsor: MappedSponsor) {
 // Built with DOM nodes and textContent, so nothing in the data is parsed as
 // HTML. Divs rather than <p>: Leaflet gives popup paragraphs 1.3em margins.
 function popupElement(sponsor: MappedSponsor) {
-  const root = el('div', 'w-[220px] font-mainfont text-slate-900');
+  const root = el('div', 'w-[188px] font-mainfont text-slate-900 sm:w-[220px]');
 
   const category = el(
     'div',
-    'flex items-center gap-1.5 text-[11px] font-bold text-slate-400',
+    'flex items-center gap-1.5 text-[10px] font-bold text-slate-400 sm:text-[11px]',
   );
   category.append(
     el('span', `h-1.5 w-1.5 rounded-full ${categoryDots[sponsor.category]}`),
@@ -92,25 +92,25 @@ function popupElement(sponsor: MappedSponsor) {
 
   const name = el(
     'div',
-    'mt-1 text-base font-bold leading-tight tracking-tight text-slate-950',
+    'mt-0.5 text-[15px] font-bold leading-tight tracking-tight text-slate-950 sm:mt-1 sm:text-base',
     sponsor.name,
   );
   const exp = el(
     'div',
-    'mt-0.5 text-xs leading-snug text-slate-500',
+    'mt-0.5 truncate text-[11px] leading-snug text-slate-500 sm:whitespace-normal sm:text-xs',
     sponsor.exp,
   );
   root.append(category, name, exp);
 
   const deal = el(
     'div',
-    'mt-3 flex items-center gap-2.5 rounded-lg bg-kcc-theme px-3 py-2 text-white',
+    'mt-2 flex items-center gap-2 rounded-lg bg-kcc-theme px-2.5 py-1.5 text-white sm:mt-3 sm:gap-2.5 sm:px-3 sm:py-2',
   );
   if (sponsor.discount) {
     deal.append(
       el(
         'span',
-        'shrink-0 text-lg font-bold leading-none tracking-tight',
+        'shrink-0 text-[15px] font-bold leading-none tracking-tight sm:text-lg',
         `${sponsor.discount} OFF`,
       ),
     );
@@ -118,7 +118,7 @@ function popupElement(sponsor: MappedSponsor) {
       deal.append(
         el(
           'span',
-          'min-w-0 break-keep border-l border-white/20 pl-2.5 text-[11px] font-bold leading-snug text-white/80',
+          'min-w-0 break-keep border-l border-white/20 pl-2 text-[10px] font-bold leading-snug text-white/80 sm:pl-2.5 sm:text-[11px]',
           sponsor.benefitNote,
         ),
       );
@@ -130,7 +130,11 @@ function popupElement(sponsor: MappedSponsor) {
 
   if (sponsor.address) {
     root.append(
-      el('div', 'mt-2.5 text-xs leading-snug text-slate-600', sponsor.address),
+      el(
+        'div',
+        'mt-2 text-[11px] leading-snug text-slate-600 sm:mt-2.5 sm:text-xs',
+        sponsor.address,
+      ),
     );
   }
 
@@ -139,11 +143,11 @@ function popupElement(sponsor: MappedSponsor) {
   // desktop). Free, no API key. Coordinates keep the destination exact.
   const actions = el(
     'div',
-    'mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-2',
+    'mt-2.5 flex flex-wrap items-center gap-x-2.5 gap-y-2 sm:mt-3',
   );
   const directions = el(
     'a',
-    'sponsor-pop-go inline-flex h-8 items-center gap-1.5 rounded-full bg-kcc-theme px-3.5 text-xs font-bold transition hover:bg-kcc-theme-darker',
+    'sponsor-pop-go inline-flex h-7 items-center gap-1.5 rounded-full bg-kcc-theme px-3 text-[11px] font-bold transition hover:bg-kcc-theme-darker sm:h-8 sm:px-3.5 sm:text-xs',
   );
   directions.href = `https://www.google.com/maps/dir/?api=1&destination=${sponsor.lat},${sponsor.lng}`;
   directions.target = '_blank';
@@ -155,7 +159,7 @@ function popupElement(sponsor: MappedSponsor) {
 
   const link = el(
     'a',
-    'sponsor-pop-link inline-flex items-center gap-1 whitespace-nowrap text-xs font-bold hover:underline',
+    'sponsor-pop-link inline-flex items-center gap-1 whitespace-nowrap text-[11px] font-bold hover:underline sm:text-xs',
   );
   // Folded-map icon in place of an arrow, so it reads as "open in Maps".
   link.innerHTML =
@@ -340,7 +344,8 @@ export default function SponsorsMap({ sponsors }: { sponsors: Sponsor[] }) {
             className: 'sponsor-popup',
             closeButton: true,
             autoPanPaddingTopLeft: [16, 56],
-            autoPanPaddingBottomRight: [16, 16],
+            // Right side clears the zoom and locate buttons.
+            autoPanPaddingBottomRight: [56, 16],
           },
         )
         .on('popupopen', () => setActive(sponsor.name));

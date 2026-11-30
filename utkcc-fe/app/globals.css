@@ -757,6 +757,13 @@ html[data-navigating='done'] .navigation-progress {
   line-height: inherit;
 }
 
+/* Phones: the map is short, so the card keeps tighter edges. */
+@media (max-width: 639px) {
+  .sponsor-popup .leaflet-popup-content {
+    margin: 11px 12px;
+  }
+}
+
 .sponsor-popup a.leaflet-popup-close-button {
   top: 6px;
   right: 6px;
