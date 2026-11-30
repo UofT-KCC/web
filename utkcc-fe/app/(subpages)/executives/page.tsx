@@ -30,19 +30,21 @@ export default function Executives() {
         <h1 className="mt-3 text-3xl font-bold leading-tight tracking-tight text-black sm:text-4xl lg:mt-4 lg:text-6xl">
           UTKCC {KCC_TH_NOW}기 <span className="text-kcc-theme">임원진</span>
         </h1>
-        <Link
-          href="/contact#qna"
-          className="group mt-5 inline-flex items-center gap-1.5 rounded-full bg-[#eef3fa] px-3.5 py-1.5 text-xs font-semibold text-kcc-theme ring-1 ring-inset ring-[rgba(5,60,140,0.15)] transition hover:bg-[#e3ebf7] focus:outline-none focus-visible:ring-4 focus-visible:ring-[rgba(5,60,140,0.2)] lg:mt-6 lg:text-[13px]"
-        >
-          <ChatIcon />
-          궁금한 점은 부서별 Q&amp;A에서 익명으로
-          <span
-            aria-hidden="true"
-            className="transition-transform group-hover:translate-x-0.5"
+        <p className="mt-5 text-[13px] text-slate-500 lg:mt-6 lg:text-sm">
+          임원진에게 궁금한 점이 있다면{' '}
+          <Link
+            href="/contact#qna"
+            className="group inline-flex items-center gap-1 whitespace-nowrap font-bold text-kcc-theme underline-offset-4 hover:underline focus:outline-none focus-visible:underline"
           >
-            →
-          </span>
-        </Link>
+            부서별 Q&amp;A
+            <span
+              aria-hidden="true"
+              className="transition-transform group-hover:translate-x-0.5"
+            >
+              →
+            </span>
+          </Link>
+        </p>
       </header>
 
       <DeptNav
@@ -80,7 +82,7 @@ export default function Executives() {
                   <Link
                     href={`/contact?dept=${id}#qna`}
                     aria-label={`${shortLabels[dept] ?? label}에 익명으로 질문하기`}
-                    className="group mt-2.5 inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-[#eef3fa] px-3 py-1 text-[11px] font-semibold text-kcc-theme ring-1 ring-inset ring-[rgba(5,60,140,0.15)] transition hover:bg-[#e3ebf7] focus:outline-none focus-visible:ring-4 focus-visible:ring-[rgba(5,60,140,0.2)] lg:absolute lg:left-full lg:top-1/2 lg:ml-4 lg:mt-0 lg:-translate-y-1/2 lg:text-xs"
+                    className="mt-2.5 inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-white px-3 py-1 text-[11px] font-semibold text-slate-600 ring-1 ring-inset ring-slate-200 transition hover:text-kcc-theme hover:ring-[rgba(5,60,140,0.35)] focus:outline-none focus-visible:ring-4 focus-visible:ring-[rgba(5,60,140,0.2)] lg:absolute lg:left-full lg:top-1/2 lg:ml-4 lg:mt-0 lg:-translate-y-1/2 lg:text-xs"
                   >
                     <ChatIcon />
                     질문하기
