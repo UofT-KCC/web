@@ -3,18 +3,12 @@
 import Link from 'next/link';
 import { FormEvent, useEffect, useState } from 'react';
 import { deptDescriptions } from '@/data/executives-data';
+import { qnaDepts, type DeptQna as DeptQnaItem } from '@/data/dept-qna-data';
 import {
-  deptQuestionForm,
-  qnaDepts,
-  type DeptQna as DeptQnaItem,
-} from '@/data/dept-qna-data';
-
-const MAX_LENGTH = 500;
-const formReady = Boolean(
-  deptQuestionForm.action &&
-    deptQuestionForm.departmentEntry &&
-    deptQuestionForm.questionEntry,
-);
+  DEPT_QUESTION_MAX as MAX_LENGTH,
+  deptFormReady as formReady,
+  sendDeptQuestion,
+} from '@/lib/deptQna';
 
 /**
  * Per-department FAQ with an anonymous question box. Questions go to a Google
@@ -147,16 +141,7 @@ function QuestionForm({ deptLabel }: { deptLabel: string }) {
     if (!formReady || trimmed.length < 5 || status === 'sending') return;
     setStatus('sending');
     try {
-      // Google Forms doesn't allow reading the response cross-origin, so a
-      // request that goes out without a network error counts as sent.
-      await fetch(deptQuestionForm.action, {
-        method: 'POST',
-        mode: 'no-cors',
-        body: new URLSearchParams({
-          [deptQuestionForm.departmentEntry]: deptLabel,
-          [deptQuestionForm.questionEntry]: trimmed,
-        }),
-      });
+      await sendDeptQuestion(deptLabel, trimmed);
       setQuestion('');
       setStatus('sent');
     } catch {
@@ -214,7 +199,9 @@ function QuestionForm({ deptLabel }: { deptLabel: string }) {
             </span>
             <button
               type="submit"
-              disabled={!formReady || trimmed.length < 5 || status === 'sending'}
+              disabled={
+                !formReady || trimmed.length < 5 || status === 'sending'
+              }
               className="rounded-full bg-kcc-theme px-4 py-2 text-xs font-semibold text-white transition hover:bg-kcc-theme-darker focus:outline-none focus-visible:ring-4 focus-visible:ring-[rgba(5,60,140,0.25)] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400"
             >
               {status === 'sending' ? '보내는 중…' : '보내기'}
