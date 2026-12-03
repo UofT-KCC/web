@@ -25,8 +25,15 @@ export const sponsorData: {
   discount?: string;
   /** 혜택 조건 (예: '현금 또는 카드 결제 시') */
   benefitNote?: string;
-  /** 매장 주소 */
+  /** 매장 주소 (지도 팝업과 티켓 뒷면에 표시) */
   address?: string;
+  /**
+   * 지도 핀 위치 (위도, 경도). 둘 다 있어야 스폰서 페이지 지도에 표시됩니다.
+   * 구글 지도에서 매장 핀을 우클릭하면 맨 위에 '43.66…, -79.38…' 형태로 나오고,
+   * 클릭하면 복사됩니다. 앞의 숫자가 lat, 뒤의 숫자가 lng 입니다.
+   */
+  lat?: number;
+  lng?: number;
 }[] = [
   // 20th sponsors
   {
@@ -39,6 +46,8 @@ export const sponsorData: {
     discount: '10%',
     benefitNote: '현금 또는 카드 결제 시',
     address: '491 Church St.',
+    lat: 43.665199,
+    lng: -79.3804985,
   },
   {
     name: '우주분식',
@@ -50,6 +59,8 @@ export const sponsorData: {
     discount: '10%',
     benefitNote: '현금 또는 카드 결제 시',
     address: '417 Bloor St W.',
+    lat: 43.6662982,
+    lng: -79.404689,
   },
   {
     name: '18feet',
@@ -61,6 +72,8 @@ export const sponsorData: {
     discount: '10%',
     benefitNote: '현금 또는 카드 결제 시',
     address: '86 Gerrard St E. #100',
+    lat: 43.6602079,
+    lng: -79.3778383,
   },
   {
     name: '이화',
@@ -72,6 +85,8 @@ export const sponsorData: {
     discount: '10%',
     benefitNote: '현금 또는 카드 결제 시',
     address: '16 Isabella St.',
+    lat: 43.6678283,
+    lng: -79.3849497,
   },
   {
     name: 'Offset',
@@ -83,6 +98,8 @@ export const sponsorData: {
     discount: '10%',
     benefitNote: '현금 또는 카드 결제 시',
     address: '530 Yonge St.',
+    lat: 43.664039,
+    lng: -79.384534,
   },
   {
     name: 'Zagmachi',
@@ -94,6 +111,8 @@ export const sponsorData: {
     discount: '10%',
     benefitNote: '현금 또는 카드 결제 시',
     address: '3 Isabella St.',
+    lat: 43.6675287,
+    lng: -79.3852614,
   },
   {
     name: 'Pocha 1989',
@@ -105,6 +124,8 @@ export const sponsorData: {
     discount: '10%',
     benefitNote: '현금 또는 카드 결제 시',
     address: '542 Church St.',
+    lat: 43.6652233,
+    lng: -79.3809935,
   },
   {
     name: '종로',
@@ -116,6 +137,8 @@ export const sponsorData: {
     discount: '10%',
     benefitNote: '현금 또는 카드 결제 시',
     address: '754 Yonge St.',
+    lat: 43.6693207,
+    lng: -79.3865757,
   },
   {
     name: '한국관',
@@ -127,6 +150,8 @@ export const sponsorData: {
     discount: '10%',
     benefitNote: '현금 결제 시',
     address: '628 Bloor St W.',
+    lat: 43.6645466,
+    lng: -79.4143991,
   },
   {
     name: '우석포차',
@@ -138,5 +163,7 @@ export const sponsorData: {
     discount: '15%',
     benefitNote: '현금 또는 카드 결제 시',
     address: '25 Wellesley St E.',
+    lat: 43.6650263,
+    lng: -79.3832655,
   },
 ];

@@ -16,6 +16,8 @@ export const metadata: Metadata = {
 };
 
 // Kept short so each hint fits on one line inside a third of the guide card.
+// Hints hide on small laptops (1280-1400px), where the card sits beside the
+// heading and is too narrow for them.
 const steps = [
   {
     Icon: MemberCardIcon,
@@ -33,7 +35,7 @@ const steps = [
 export default function Sponsors() {
   return (
     <div className="w-full px-1 lg:px-0">
-      <header className="grid items-end gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16">
+      <header className="grid items-end gap-8 xl:grid-cols-[auto_minmax(0,1fr)] xl:gap-16">
         <div>
           <p className="text-lg font-bold capitalize text-kcc-theme lg:text-xl">
             Sponsors
@@ -47,31 +49,30 @@ export default function Sponsors() {
 
         <section
           aria-labelledby="sponsor-guide-title"
-          className="max-w-xl rounded-lg bg-white px-5 py-4 shadow-[0_16px_42px_-32px_rgba(5,60,140,0.5)] ring-1 ring-slate-200/70"
+          className="w-full max-w-xl rounded-lg bg-white px-5 py-4 xl:justify-self-end shadow-[0_16px_42px_-32px_rgba(5,60,140,0.5)] ring-1 ring-slate-200/70"
         >
           <h2
             id="sponsor-guide-title"
-            className="text-[11px] font-bold tracking-[0.14em] text-slate-900"
+            className="text-center text-[11px] font-bold tracking-[0.14em] text-slate-900 sm:pl-4 sm:text-left"
           >
             이용 방법
           </h2>
 
-          {/* Three equal columns with a 16px gap, and each arrow sits halfway
-              between two icons. On phones the steps are centred, so that's the
-              column boundary (100% + 8px). From sm up they're left-aligned with
-              40px icons: (40px + 100% + 16px) / 2 = 50% + 28px. */}
+          {/* Three equal columns with a 16px gap. Each step is centred in its
+              column, so the arrow between two icons sits on the column
+              boundary (100% + 8px). */}
           <ol className="mt-3 grid grid-cols-3 gap-4">
             {steps.map(({ Icon, title, hint }, i) => {
               const isLast = i === steps.length - 1;
               return (
                 <li
                   key={title}
-                  className="relative flex flex-col items-center gap-2 text-center sm:items-start sm:gap-2.5 sm:text-left"
+                  className="relative flex flex-col items-center gap-2 text-center sm:gap-2.5"
                 >
                   {!isLast && (
                     <span
                       aria-hidden="true"
-                      className="absolute left-[calc(100%+8px)] top-3 -translate-x-1/2 text-slate-800 sm:left-[calc(50%+28px)]"
+                      className="absolute left-[calc(100%+8px)] top-3 -translate-x-1/2 text-slate-800"
                     >
                       <ChevronRightIcon />
                     </span>
@@ -89,10 +90,10 @@ export default function Sponsors() {
                     <span className="block text-[10px] font-bold tracking-[0.16em] text-slate-900">
                       STEP {i + 1}
                     </span>
-                    <span className="mt-0.5 block break-keep text-[13px] font-bold leading-snug text-slate-900 sm:text-sm lg:text-[15px]">
+                    <span className="mt-0.5 block break-keep text-[13px] font-bold leading-snug text-slate-900 sm:text-sm min-[1400px]:text-[15px]">
                       {title}
                     </span>
-                    <span className="mt-0.5 hidden break-keep text-xs leading-snug text-slate-500 sm:block">
+                    <span className="mt-0.5 hidden whitespace-nowrap text-xs leading-snug text-slate-500 sm:block xl:hidden min-[1400px]:block">
                       {hint}
                     </span>
                   </span>

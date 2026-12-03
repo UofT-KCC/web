@@ -50,7 +50,7 @@ export default function EventsGalleryClip({
   }, []);
 
   return (
-    <div className="relative overflow-hidden rounded-lg bg-gray-100 shadow-sm">
+    <div className="relative overflow-hidden rounded-xl bg-gray-100">
       <video
         ref={videoRef}
         src={src}
@@ -64,14 +64,7 @@ export default function EventsGalleryClip({
         className="block h-auto w-full object-cover"
         style={{ aspectRatio }}
       />
-      <span className="pointer-events-none absolute inset-0 rounded-lg ring-1 ring-inset ring-black/5" />
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 10 10"
-        className="pointer-events-none absolute right-2.5 top-2.5 h-2 w-2 fill-white/90 drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]"
-      >
-        <path d="M2 1.2v7.6a.5.5 0 0 0 .76.43l6.1-3.8a.5.5 0 0 0 0-.86L2.76.77A.5.5 0 0 0 2 1.2Z" />
-      </svg>
+      <span className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-inset ring-black/5" />
     </div>
   );
 }

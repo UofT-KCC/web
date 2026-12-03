@@ -40,6 +40,12 @@ export function isEarlyBirdActive(now: Date = new Date()): boolean {
   return now.getTime() <= earlyBirdEnd.getTime();
 }
 
+/** 정가 기간까지 끝나 이번 시즌 판매가 마감됐는지 여부 */
+export function isSalesClosed(now: Date = new Date()): boolean {
+  const regularEnd = new Date(`${studyPackagePeriods.regular.end}T23:59:59`);
+  return now.getTime() > regularEnd.getTime();
+}
+
 /** 얼리버드가 끝났으면 얼리버드 가격은 숨기고 나머지 가격만 보여줍니다 */
 export function visiblePricing(pricing: PriceTier[]): PriceTier[] {
   if (isEarlyBirdActive()) return pricing;
@@ -132,8 +138,6 @@ export const rotmanPackageTiers: PackageTier[] = [
       'RSM260',
       'RSM270',
       'RSM332',
-      'RSM333',
-      'RSM225',
     ],
     pricing: [
       { label: 'Early Bird', price: '$65' },
@@ -160,8 +164,6 @@ export const rotmanPackageTiers: PackageTier[] = [
       'RSM260',
       'RSM270',
       'RSM332',
-      'RSM333',
-      'RSM225',
     ],
     pricing: [
       { label: 'Early Bird', price: '$90' },

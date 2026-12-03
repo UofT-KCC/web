@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 import ChatWindow from '@/components/ChatWindow';
 
 declare global {
@@ -19,6 +20,7 @@ declare global {
 type Lang = 'ko' | 'en';
 
 export default function ChatWidget() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [lang, setLang] = useState<Lang>('ko');
   const [overFooter, setOverFooter] = useState(false);
@@ -70,7 +72,7 @@ export default function ChatWidget() {
     };
   }, []);
 
-  if (mobileNavOpen) return null;
+  if (mobileNavOpen || pathname === '/beta-login') return null;
 
   return (
     <>

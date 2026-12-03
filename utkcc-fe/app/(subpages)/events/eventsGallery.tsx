@@ -2,85 +2,60 @@ import Image, { StaticImageData } from 'next/image';
 import EventsGalleryClip from './eventsGalleryClip';
 
 import formalBalloons from '@/public/assets/images/events/gallery/formal-balloons.jpg';
-import formalBuffet from '@/public/assets/images/events/gallery/formal-buffet.jpg';
 import formalDesserts from '@/public/assets/images/events/gallery/formal-desserts.jpg';
 import formalGroup from '@/public/assets/images/events/gallery/formal-group.jpg';
-import formalSeated from '@/public/assets/images/events/gallery/formal-seated.jpg';
-import parkField from '@/public/assets/images/events/gallery/park-field.jpg';
-import parkGames from '@/public/assets/images/events/gallery/park-games.jpg';
 import parkGroup from '@/public/assets/images/events/gallery/park-group.jpg';
-import parkJackets from '@/public/assets/images/events/gallery/park-jackets.jpg';
 import parkPorch from '@/public/assets/images/events/gallery/park-porch.jpg';
-import parkStreet from '@/public/assets/images/events/gallery/park-street.jpg';
-import parkSunflare from '@/public/assets/images/events/gallery/park-sunflare.jpg';
 import parkWave from '@/public/assets/images/events/gallery/park-wave.jpg';
 import socialBoard from '@/public/assets/images/events/gallery/social-board.jpg';
-import socialCrowd from '@/public/assets/images/events/gallery/social-crowd.jpg';
-import socialGames from '@/public/assets/images/events/gallery/social-games.jpg';
 import socialLivingRoom from '@/public/assets/images/events/gallery/social-living-room.jpg';
-import socialPoster from '@/public/assets/images/events/gallery/social-poster.jpg';
+
+// Every tile is cropped to one of two shapes so the columns share a rhythm.
+type Shape = 'portrait' | 'landscape';
+
+const aspectRatios: Record<Shape, string> = {
+  portrait: '4 / 5',
+  landscape: '4 / 3',
+};
 
 type Tile =
-  | { kind: 'photo'; src: StaticImageData; alt: string }
-  | { kind: 'clip'; name: string; alt: string; aspectRatio: '4 / 3' | '4 / 5' };
+  | { kind: 'photo'; src: StaticImageData; shape: Shape; alt: string }
+  | { kind: 'clip'; name: string; shape: Shape; alt: string };
 
-const photo = (src: StaticImageData, alt: string): Tile => ({
+const photo = (src: StaticImageData, shape: Shape, alt: string): Tile => ({
   kind: 'photo',
   src,
+  shape,
   alt,
 });
 
-const clip = (
-  name: string,
-  aspectRatio: '4 / 3' | '4 / 5',
-  alt: string,
-): Tile => ({ kind: 'clip', name, aspectRatio, alt });
+const clip = (name: string, shape: Shape, alt: string): Tile => ({
+  kind: 'clip',
+  name,
+  shape,
+  alt,
+});
 
-// Each column mixes portrait, landscape and wide shots plus one 4:3 and one
-// 4:5 clip, so the three columns end up the same total height and loop
-// seamlessly.
+// Each column holds two portrait and two landscape tiles, so all three end up
+// the same height and loop seamlessly. Keep that balance when swapping shots.
 const columns: Tile[][] = [
   [
-    photo(parkGroup, 'UTKCC members posing for a group photo in the park'),
-    photo(formalBalloons, 'Members chatting in front of gold KCC balloons'),
-    clip(
-      'park-jackets-walk',
-      '4 / 3',
-      'Members in varsity jackets walking across the field',
-    ),
-    photo(parkWave, 'Members in UofT varsity jackets waving'),
-    photo(socialCrowd, 'A full room of members at a social night'),
-    clip(
-      'food-spread',
-      '4 / 5',
-      'Chicken, tteokbokki and pizza laid out for a social',
-    ),
-    photo(parkPorch, 'Members gathering outside before an event'),
-    photo(parkField, 'Members playing games on the field'),
+    photo(parkGroup, 'landscape', 'UTKCC members posing for a group photo in the park'),
+    photo(formalDesserts, 'portrait', 'Dessert table at the formal night'),
+    clip('crowd-games', 'landscape', 'A packed room cheering during social games'),
+    photo(socialLivingRoom, 'portrait', 'Members hanging out at a house social'),
   ],
   [
-    photo(formalDesserts, 'Dessert table at the formal night'),
-    clip('park-day', '4 / 5', 'Members playing a running game in the park'),
-    photo(parkJackets, 'Members in matching varsity jackets on the field'),
-    photo(formalGroup, 'Group photo at the UTKCC formal night'),
-    photo(socialPoster, 'A hand-decorated UTKCC poster'),
-    clip('crowd-games', '4 / 3', 'A packed room cheering during social games'),
-    photo(parkGames, 'Members running a game in the park'),
-    photo(socialBoard, 'Members playing a UTKCC board game'),
+    photo(formalBalloons, 'portrait', 'Members chatting in front of gold KCC balloons'),
+    photo(parkWave, 'landscape', 'Members in UofT varsity jackets waving'),
+    clip('food-spread', 'portrait', 'Chicken, tteokbokki and pizza laid out for a social'),
+    photo(formalGroup, 'landscape', 'Group photo at the UTKCC formal night'),
   ],
   [
-    photo(formalSeated, 'Members seated together at the formal night'),
-    photo(parkStreet, 'Members walking together in varsity jackets'),
-    clip(
-      'stage-performance',
-      '4 / 3',
-      'Members performing in front of the crowd',
-    ),
-    photo(socialLivingRoom, 'Members hanging out at a house social'),
-    photo(parkSunflare, 'Members in varsity jackets in the afternoon sun'),
-    clip('poster-signing', '4 / 5', 'Members signing the UTKCC poster'),
-    photo(formalBuffet, 'Buffet spread at the formal night'),
-    photo(socialGames, 'Members playing games at a social night'),
+    photo(socialBoard, 'landscape', 'Members playing a UTKCC board game'),
+    clip('park-day', 'portrait', 'Members playing a running game in the park'),
+    clip('stage-performance', 'landscape', 'Members performing in front of the crowd'),
+    photo(parkPorch, 'portrait', 'Members gathering outside before an event'),
   ],
 ];
 
@@ -106,6 +81,7 @@ export default function EventsGallery({
               {[...tiles, ...tiles].map((tile, j) => {
                 const isCopy = j >= tiles.length;
                 const alt = isCopy ? '' : tile.alt;
+                const aspectRatio = aspectRatios[tile.shape];
                 return (
                   <div
                     key={j}
@@ -113,22 +89,23 @@ export default function EventsGallery({
                     aria-hidden={isCopy || undefined}
                   >
                     {tile.kind === 'photo' ? (
-                      <div className="relative overflow-hidden rounded-lg bg-gray-100 shadow-sm">
+                      <div className="relative overflow-hidden rounded-xl bg-gray-100">
                         <Image
                           src={tile.src}
                           alt={alt}
                           placeholder="blur"
                           quality={88}
                           sizes="(min-width: 1024px) 220px, (min-width: 640px) 30vw, 45vw"
-                          className="block h-auto w-full"
+                          className="block h-auto w-full object-cover"
+                          style={{ aspectRatio }}
                         />
-                        <span className="pointer-events-none absolute inset-0 rounded-lg ring-1 ring-inset ring-black/5" />
+                        <span className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-inset ring-black/5" />
                       </div>
                     ) : (
                       <EventsGalleryClip
                         src={`/assets/videos/events/${tile.name}.mp4`}
                         poster={`/assets/videos/events/${tile.name}.jpg`}
-                        aspectRatio={tile.aspectRatio}
+                        aspectRatio={aspectRatio}
                         label={alt || undefined}
                       />
                     )}

@@ -11,6 +11,8 @@ import {
   joinMemberShipLink,
 } from '@/data/change-annually-data';
 import { execData } from '@/data/executives-data';
+import type { DeptQna as DeptQnaItem } from '@/data/dept-qna-data';
+import DeptQna from './deptQna';
 
 type Contact = {
   role: string;
@@ -43,6 +45,16 @@ export const topics: Topic[] = [
       '어떤 내용이든 괜찮아요. 운영진이 함께 확인하고 가장 빠르게 답해드려요.',
     subject: '[UTKCC 문의] ',
     contacts: [{ role: 'UTKCC 운영진', email: kccEmail }],
+  },
+  {
+    id: 'qna',
+    label: '부서별 Q&A',
+    headline: '각 부서에게',
+    heading: '부서에 대해 익명으로 물어보세요',
+    description:
+      '인턴 지원, 부서에서 하는 일, 분위기까지. 이름 없이 질문을 남기면 해당 부서가 답하고, 답변은 아래 자주 묻는 질문에 올라와요.',
+    subject: '',
+    contacts: [],
   },
   {
     id: 'sponsor',
@@ -82,9 +94,11 @@ export const topics: Topic[] = [
 export default function ContactPanel({
   activeId,
   onSelect: setActiveId,
+  qnaList,
 }: {
   activeId: string;
   onSelect: (id: string) => void;
+  qnaList: DeptQnaItem[];
 }) {
   const active = topics.find(t => t.id === activeId) ?? topics[0];
 
@@ -133,15 +147,19 @@ export default function ContactPanel({
           {active.description}
         </p>
 
-        <ul className="mt-7 divide-y divide-slate-200/80 border-t border-slate-200/80">
-          {active.contacts.map(contact => (
-            <ContactRow
-              key={contact.email}
-              contact={contact}
-              subject={active.subject}
-            />
-          ))}
-        </ul>
+        {active.id === 'qna' ? (
+          <DeptQna qnaList={qnaList} />
+        ) : (
+          <ul className="mt-7 divide-y divide-slate-200/80 border-t border-slate-200/80">
+            {active.contacts.map(contact => (
+              <ContactRow
+                key={contact.email}
+                contact={contact}
+                subject={active.subject}
+              />
+            ))}
+          </ul>
+        )}
 
         {active.id === 'general' && (
           <p className="mt-6 break-keep text-xs text-slate-500">
@@ -159,9 +177,11 @@ export default function ContactPanel({
         )}
       </div>
 
-      <p className="mt-5 break-keep text-xs text-slate-400">
-        가능하다면 UofT 이메일로 보내주세요. 학생 신분 확인에 도움이 돼요.
-      </p>
+      {active.id !== 'qna' && (
+        <p className="mt-5 break-keep text-xs text-slate-400">
+          가능하다면 UofT 이메일로 보내주세요. 학생 신분 확인에 도움이 돼요.
+        </p>
+      )}
 
       <style>{`@keyframes contact-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }`}</style>
     </section>
