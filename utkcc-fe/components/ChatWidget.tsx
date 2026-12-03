@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 import ChatWindow from '@/components/ChatWindow';
 
 declare global {
@@ -19,6 +20,7 @@ declare global {
 type Lang = 'ko' | 'en';
 
 export default function ChatWidget() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [lang, setLang] = useState<Lang>('ko');
   const [overFooter, setOverFooter] = useState(false);
@@ -70,7 +72,7 @@ export default function ChatWidget() {
     };
   }, []);
 
-  if (mobileNavOpen) return null;
+  if (mobileNavOpen || pathname === '/beta-login') return null;
 
   return (
     <>
@@ -91,7 +93,11 @@ export default function ChatWidget() {
           e.currentTarget.style.filter = 'none';
         }}
       >
-        {open ? '×' : (
+        {open ? (
+          <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+            <path d="M5 5l10 10M15 5 5 15" />
+          </svg>
+        ) : (
           <div suppressHydrationWarning style={{ height: 22 }}>
             <ion-icon
               name="chatbubble-ellipses-outline"

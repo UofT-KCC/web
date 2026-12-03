@@ -50,7 +50,7 @@ export default function Executives() {
               key={dept}
               id={id}
               aria-labelledby={`${id}-title`}
-              className="scroll-mt-[calc(132px+env(safe-area-inset-top))] py-12 text-center lg:scroll-mt-[140px] lg:py-20"
+              className="scroll-mt-[calc(124px+env(safe-area-inset-top))] pb-12 pt-10 text-center lg:scroll-mt-[132px] lg:pb-16 lg:pt-12"
             >
               <h2
                 id={`${id}-title`}
@@ -68,16 +68,17 @@ export default function Executives() {
                 </div>
               )}
 
-              <div className="mt-8 space-y-6 lg:mt-12 lg:space-y-8">
+              <div className="mt-8 space-y-6 lg:space-y-8">
                 {groupByRole(members).map(row => (
                   <div
                     key={row[0].id}
-                    className="flex flex-wrap justify-center gap-x-3 gap-y-6 sm:gap-x-5 lg:gap-x-6 lg:gap-y-8"
+                    className="mx-auto flex flex-wrap justify-center gap-3 lg:gap-4"
+                    style={{ maxWidth: rowMaxWidth(row.length) }}
                   >
-                    {getDeptExecCells(row).map(cell => (
+                    {getDeptExecCells(row, 'badge').map(cell => (
                       <div
                         key={cell.key}
-                        className="w-[calc(50%-6px)] sm:w-[200px] lg:w-[220px]"
+                        className="w-full max-w-[360px] sm:w-[360px]"
                       >
                         {cell}
                       </div>
@@ -96,6 +97,17 @@ export default function Executives() {
 // Members sit in one centred row per role, so an odd number of directors or a
 // lone intern lines up in the middle instead of trailing off to the left.
 const roleOrder = ['president', 'director', 'manager', 'intern'];
+
+// Members show as landscape ID badges. A role with more than three people
+// splits into even rows (4 → 2 + 2, 5 → 3 + 2) instead of leaving one
+// badge alone on the last line.
+const badgeWidth = 360;
+const badgeGap = 16;
+
+function rowMaxWidth(count: number) {
+  const perRow = Math.ceil(count / Math.ceil(count / 3));
+  return perRow * badgeWidth + (perRow - 1) * badgeGap;
+}
 
 function roleRank(position: string) {
   const role = position.toLowerCase();
@@ -130,3 +142,4 @@ const shortLabels: { [dept: string]: string } = {
   'marketing - poster': 'Poster',
   'marketing - video': 'Video',
 };
+

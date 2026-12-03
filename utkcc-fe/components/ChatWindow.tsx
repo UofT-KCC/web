@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
+import kacyLogo from '@/public/assets/images/logo-nav.png';
 
 type Lang = 'ko' | 'en';
 
@@ -39,6 +40,28 @@ export type ChatWindowProps = {
   }) => Promise<ReplyPayload>;
 };
 
+const GREETING_ID = 'greeting';
+
+const greetings: Record<Lang, string> = {
+  ko: '안녕하세요! UTKCC 도우미 Kacy예요. 궁금한 걸 물어보면 사이트에서 바로 찾을 수 있는 링크와 함께 알려드릴게요 🙂',
+  en: "Hi! I'm Kacy, UTKCC's helper. Ask me anything and I'll point you to the right page on the site 🙂",
+};
+
+const starters: Record<Lang, string[]> = {
+  ko: [
+    '멤버십은 어떻게 가입해요?',
+    '제휴 매장 혜택이 궁금해요',
+    '임원진 지원은 언제 해요?',
+    '다가오는 이벤트 알려줘',
+  ],
+  en: [
+    'How do I get a membership?',
+    'What sponsor perks are there?',
+    'When are exec applications?',
+    'What events are coming up?',
+  ],
+};
+
 function uid() {
   return `${Date.now()}-${Math.random().toString(16).slice(2)}`;
 }
@@ -75,7 +98,7 @@ function renderRichInline(text: string) {
 
     if (boldText) {
       parts.push(
-        <strong key={`b-${start}`} style={{ fontWeight: 800 }}>
+        <strong key={`b-${start}`} className="font-bold">
           {boldText}
         </strong>
       );
@@ -87,7 +110,7 @@ function renderRichInline(text: string) {
           href={parsed.url}
           target="_blank"
           rel="noopener noreferrer"
-          style={styles.messageLink}
+          className="font-bold underline underline-offset-2 [overflow-wrap:anywhere]"
         >
           {linkLabel ?? parsed.url}
         </a>
@@ -149,10 +172,9 @@ export default function ChatWindow({
     if (initialMessages?.length) return initialMessages;
     return [
       {
-        id: uid(),
+        id: GREETING_ID,
         role: 'assistant',
-        content:
-          '안녕하세요! UTKCC 도우미 Kacy에요! 궁금한 걸 물어보면 사이트에서 찾기 쉬운 링크랑 같이 안내해드릴게요 🙂',
+        content: greetings.ko,
         ts: Date.now(),
       },
     ];
@@ -164,7 +186,10 @@ export default function ChatWindow({
   useEffect(() => {
     if (!open) return;
 
-    const t = setTimeout(() => inputRef.current?.focus(), 50);
+    // Phones skip the autofocus, so opening the chat doesn't throw the
+    // keyboard up over the panel before the visitor has read anything.
+    const touch = window.matchMedia('(pointer: coarse)').matches;
+    const t = touch ? undefined : setTimeout(() => inputRef.current?.focus(), 50);
 
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
@@ -230,7 +255,10 @@ export default function ChatWindow({
 
     const history = messages
       .slice(-8)
-      .map(({ role, content }) => ({ role, content }));
+      .map(({ id, role, content }) => ({
+        role,
+        content: id === GREETING_ID ? greetings[lang] : content,
+      }));
 
     pushMessage({ role: 'user', content: t });
     setInput('');
@@ -262,394 +290,229 @@ export default function ChatWindow({
   }
 
   function onKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
-    if (e.key === 'Enter') onSend();
+    // Korean IMEs fire Enter while a syllable is still being composed.
+    if (e.key === 'Enter' && !e.nativeEvent.isComposing) onSend();
   }
+
+  const canSend = Boolean(input.trim()) && !isTyping;
+  // Starter questions fill the empty panel until the first message is sent.
+  const showStarters = messages.length === 1 && !isTyping;
 
   if (!open) return null;
 
   return (
-    <div className="utkcc-chat-panel" style={styles.panel} role="dialog" aria-label="UTKCC Chatbot">
+    <div
+      role="dialog"
+      aria-label="UTKCC Chatbot"
+      className="utkcc-chat-panel fixed bottom-[92px] right-[18px] z-[9999] flex h-[600px] max-h-[calc(100vh-120px)] w-[380px] max-w-[calc(100vw-36px)] origin-bottom-right animate-[utkccChatIn_220ms_ease-out] flex-col overflow-hidden rounded-2xl bg-white text-slate-900 shadow-[0_24px_60px_-20px_rgba(5,60,140,0.38)] ring-1 ring-slate-200/80"
+    >
       <style>{`
         @keyframes utkccChatIn {
           from { opacity: 0; transform: translateY(10px) scale(0.985); }
           to { opacity: 1; transform: translateY(0) scale(1); }
         }
+        @keyframes utkccChatDot {
+          0%, 80%, 100% { opacity: 0.25; transform: translateY(0); }
+          40% { opacity: 1; transform: translateY(-2px); }
+        }
+        /* Phones: an even sheet across the screen, just above the round
+           button, sized to the visible viewport (dvh follows the browser bars). */
         @media (max-width: 640px) {
           .utkcc-chat-panel {
+            left: 12px !important;
             right: 12px !important;
-            bottom: calc(96px + env(safe-area-inset-bottom)) !important;
-            width: min(360px, calc(100vw - 24px)) !important;
-            height: min(520px, calc(100vh - 184px - env(safe-area-inset-bottom))) !important;
+            width: auto !important;
+            max-width: none !important;
+            bottom: calc(92px + env(safe-area-inset-bottom)) !important;
+            height: min(560px, calc(100vh - 176px - env(safe-area-inset-bottom))) !important;
+            height: min(560px, calc(100dvh - 176px - env(safe-area-inset-bottom))) !important;
+            max-height: none !important;
           }
         }
       `}</style>
-      <div style={styles.header}>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-          <div style={styles.title}>UTKCC Chatbot</div>
+
+      {/* Header: who you're talking to, and the language switch. The round
+          button under the panel closes it (Esc works too). */}
+      <div className="flex items-center justify-between gap-3 border-b border-slate-100 px-4 py-3.5">
+        <div className="flex min-w-0 items-center gap-3">
+          <KacyAvatar size="lg" />
+          <div className="min-w-0">
+            <p className="text-[15px] font-bold leading-tight text-slate-950">Kacy</p>
+            <p className="mt-0.5 text-[11px] font-semibold text-slate-400">
+              {lang === 'ko' ? 'UTKCC 도우미' : 'UTKCC assistant'}
+            </p>
+          </div>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <div style={styles.langWrap}>
-            <button
-              type="button"
-              onClick={() => onLangChange('ko')}
-              style={{ ...styles.langBtn, ...(lang === 'ko' ? styles.langBtnActive : null) }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.transform = 'translateY(-1px)';
-                if (lang !== 'ko') e.currentTarget.style.background = 'rgba(255,255,255,0.18)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.transform = 'translateY(0)';
-                e.currentTarget.style.background = lang === 'ko' ? '#FFFFFF' : 'rgba(255,255,255,0.14)';
-              }}
-            >
-              한국어
-            </button>
-            <button
-              type="button"
-              onClick={() => onLangChange('en')}
-              style={{ ...styles.langBtn, ...(lang === 'en' ? styles.langBtnActive : null) }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.transform = 'translateY(-1px)';
-                if (lang !== 'en') e.currentTarget.style.background = 'rgba(255,255,255,0.18)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.transform = 'translateY(0)';
-                e.currentTarget.style.background = lang === 'en' ? '#FFFFFF' : 'rgba(255,255,255,0.14)';
-              }}
-            >
-              English
-            </button>
-          </div>
-
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close chat"
-            style={styles.closeBtn}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.transform = 'translateY(-1px)';
-              e.currentTarget.style.background = 'rgba(255,255,255,0.18)';
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.transform = 'translateY(0)';
-              e.currentTarget.style.background = 'rgba(255,255,255,0.12)';
-            }}
-          >
-            ×
-          </button>
+        <div
+          role="radiogroup"
+          aria-label={lang === 'ko' ? '언어' : 'Language'}
+          className="flex shrink-0 gap-0.5 rounded-full bg-slate-100 p-0.5"
+        >
+          {(['ko', 'en'] as const).map(code => {
+            const selected = lang === code;
+            return (
+              <button
+                key={code}
+                type="button"
+                role="radio"
+                aria-checked={selected}
+                aria-label={code === 'ko' ? '한국어' : 'English'}
+                onClick={() => onLangChange(code)}
+                className={`rounded-full px-2.5 py-1 text-[11px] font-bold transition focus:outline-none focus-visible:ring-4 focus-visible:ring-[rgba(5,60,140,0.2)] ${
+                  selected
+                    ? 'bg-white text-kcc-theme shadow-[0_1px_3px_rgba(15,23,42,0.12)]'
+                    : 'text-slate-400 hover:text-slate-700'
+                }`}
+              >
+                {code === 'ko' ? 'KO' : 'EN'}
+              </button>
+            );
+          })}
         </div>
       </div>
 
-      <div ref={listRef} style={styles.body}>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-          {messages.map((m) => (
-            <div
-              key={m.id}
-              style={{ ...styles.bubble, ...(m.role === 'user' ? styles.bubbleUser : styles.bubbleBot) }}
-            >
-              {renderMessageContent(m.content)}
-            </div>
-          ))}
+      <div ref={listRef} className="flex-1 overflow-y-auto px-4 py-5">
+        <div className="flex flex-col gap-2.5">
+          {messages.map(m =>
+            m.role === 'user' ? (
+              <div
+                key={m.id}
+                className="max-w-[82%] self-end whitespace-pre-wrap break-words break-keep rounded-2xl rounded-br-md bg-kcc-theme px-3.5 py-2.5 text-[13px] leading-relaxed text-white"
+              >
+                {renderMessageContent(m.content)}
+              </div>
+            ) : (
+              <div key={m.id} className="flex max-w-[88%] items-end gap-2 self-start">
+                <KacyAvatar />
+                <div className="min-w-0 whitespace-pre-wrap break-words break-keep rounded-2xl rounded-bl-md bg-slate-100/80 px-3.5 py-2.5 text-[13px] leading-relaxed text-slate-800">
+                  {renderMessageContent(
+                    m.id === GREETING_ID ? greetings[lang] : m.content,
+                  )}
+                </div>
+              </div>
+            ),
+          )}
 
           {isTyping && (
-            <div style={{ ...styles.bubble, ...styles.bubbleBot, opacity: 0.85 }}>
-              {lang === 'ko' ? '답변 작성 중…' : 'Typing…'}
+            <div
+              className="flex items-end gap-2 self-start"
+              aria-label={lang === 'ko' ? '답변 작성 중' : 'Typing'}
+            >
+              <KacyAvatar />
+              <div className="flex gap-1 rounded-2xl rounded-bl-md bg-slate-100/80 px-3.5 py-3.5">
+                {[0, 1, 2].map(i => (
+                  <span
+                    key={i}
+                    className="h-1.5 w-1.5 rounded-full bg-slate-400"
+                    style={{ animation: `utkccChatDot 1.2s ${i * 0.15}s infinite ease-in-out` }}
+                  />
+                ))}
+              </div>
             </div>
           )}
 
           {!!localSources?.length && (
-            <div style={styles.sourcesWrap}>
-              <div style={styles.sourcesTitle}>{lang === 'ko' ? '관련 링크' : 'Relevant links'}</div>
-              <div style={styles.sourcesList}>
-                {localSources.map((s) => (
+            <div className="ml-8 mt-1">
+              <p className="text-[11px] font-semibold text-slate-400">
+                {lang === 'ko' ? '관련 링크' : 'Related links'}
+              </p>
+              <div className="mt-1.5 flex flex-wrap gap-1.5">
+                {localSources.map(s => (
                   <a
                     key={`${s.title}-${s.url}`}
                     href={s.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    style={styles.sourceLink}
+                    className="inline-flex items-center gap-1 rounded-full bg-[#eef3fa] px-3 py-1.5 text-[11px] font-bold text-kcc-theme transition hover:bg-[#e2ebf7]"
                   >
                     {s.title}
+                    <span aria-hidden="true">↗</span>
                   </a>
                 ))}
               </div>
             </div>
           )}
 
-          {!isTyping && followUps.length > 0 && (
-            <div style={styles.followUps}>
-              {followUps.map((s) => (
-                <button
-                  key={s}
-                  type="button"
-                  onClick={() => onSend(s)}
-                  style={styles.followUpBtn}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.transform = 'translateY(-1px)';
-                    e.currentTarget.style.background = 'rgba(4, 60, 140, 0.08)';
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.transform = 'translateY(0)';
-                    e.currentTarget.style.background = 'rgba(4, 60, 140, 0.04)';
-                  }}
-                >
-                  {s}
-                </button>
-              ))}
+          {(showStarters || (!isTyping && followUps.length > 0)) && (
+            <div className="ml-8 mt-1">
+              {showStarters && (
+                <p className="text-[11px] font-semibold text-slate-400">
+                  {lang === 'ko' ? '이런 걸 물어볼 수 있어요' : 'Try asking'}
+                </p>
+              )}
+              <div className="mt-1.5 flex flex-col items-start gap-1.5">
+                {(showStarters ? starters[lang] : followUps).map(q => (
+                  <button
+                    key={q}
+                    type="button"
+                    onClick={() => onSend(q)}
+                    className="break-keep rounded-[18px] bg-white px-3.5 py-1.5 text-left text-xs font-semibold leading-snug text-slate-600 ring-1 ring-inset ring-slate-200 transition hover:text-kcc-theme hover:ring-[rgba(5,60,140,0.35)] focus:outline-none focus-visible:ring-4 focus-visible:ring-[rgba(5,60,140,0.2)]"
+                  >
+                    {q}
+                  </button>
+                ))}
+              </div>
             </div>
           )}
         </div>
       </div>
 
-      <div style={styles.footer}>
-        <input
-          ref={inputRef}
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          onKeyDown={onKeyDown}
-          placeholder={lang === 'ko' ? '메시지를 입력하세요…' : 'Type a message…'}
-          style={styles.input}
-          onFocus={(e) => {
-            e.currentTarget.style.borderColor = 'rgba(4, 60, 140, 0.55)';
-            e.currentTarget.style.boxShadow = '0 0 0 4px rgba(4, 60, 140, 0.12)';
+      {/* Composer: one rounded field with the send arrow inside it. */}
+      <div className="px-3 pb-3 pt-2">
+        <form
+          onSubmit={e => {
+            e.preventDefault();
+            onSend();
           }}
-          onBlur={(e) => {
-            e.currentTarget.style.borderColor = 'rgba(11, 27, 58, 0.12)';
-            e.currentTarget.style.boxShadow = 'none';
-          }}
-        />
-        <button
-          type="button"
-          onClick={() => onSend()}
-          disabled={!input.trim() || isTyping}
-          style={{ ...styles.send, ...(!input.trim() || isTyping ? styles.sendDisabled : null) }}
-          onMouseEnter={(e) => {
-            if (e.currentTarget.getAttribute('data-disabled') === 'true') return;
-            e.currentTarget.style.transform = 'translateY(-1px)';
-            e.currentTarget.style.filter = 'brightness(1.04)';
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.transform = 'translateY(0)';
-            e.currentTarget.style.filter = 'none';
-          }}
-          data-disabled={(!input.trim() || isTyping) ? 'true' : 'false'}
+          className="flex items-center gap-2 rounded-full border border-slate-200 bg-white py-1.5 pl-4 pr-1.5 transition focus-within:border-[rgba(5,60,140,0.45)] focus-within:ring-4 focus-within:ring-[rgba(5,60,140,0.08)]"
         >
-          {lang === 'ko' ? '전송' : 'Send'}
-        </button>
-      </div>
-
-      <div style={styles.disclaimer}>
-        {lang === 'ko'
-          ? '※ 안내는 참고용이에요. 정확한 정보는 공식 공지/Contact를 확인해주세요.'
-          : '※ Info may be outdated. Please confirm via official posts / Contact.'}
+          {/* Phones get a 16px field (iOS Safari zooms the page into anything
+              smaller), drawn at 13px so it matches the rest of the chat. */}
+          <div className="min-w-0 flex-1 overflow-hidden">
+            <input
+              ref={inputRef}
+              value={input}
+              onChange={e => setInput(e.target.value)}
+              onKeyDown={onKeyDown}
+              aria-label={lang === 'ko' ? '메시지' : 'Message'}
+              placeholder={lang === 'ko' ? 'Kacy에게 물어보세요' : 'Ask Kacy anything'}
+              className="w-[123.077%] origin-left scale-[0.8125] border-0 bg-transparent p-0 text-base text-slate-900 sm:w-full sm:scale-100 sm:text-[13px] placeholder:text-slate-400 focus:outline-none focus:ring-0"
+            />
+          </div>
+          <button
+            type="submit"
+            disabled={!canSend}
+            aria-label={lang === 'ko' ? '보내기' : 'Send'}
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-kcc-theme text-white transition hover:bg-kcc-theme-darker focus:outline-none focus-visible:ring-4 focus-visible:ring-[rgba(5,60,140,0.25)] disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-300"
+          >
+            <svg aria-hidden="true" viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M10 16V4M5 9l5-5 5 5" />
+            </svg>
+          </button>
+        </form>
+        <p className="mt-2 break-keep text-center text-[10px] text-slate-400">
+          {lang === 'ko'
+            ? '안내는 참고용이에요. 정확한 정보는 Contact에서 확인해주세요.'
+            : 'Answers may be out of date. Check official posts or Contact.'}
+        </p>
       </div>
     </div>
   );
 }
 
-const UTKCC_BLUE = '#043C8C';
-const styles: Record<string, React.CSSProperties> = {
-  panel: {
-    position: 'fixed',
-    right: 18,
-    bottom: 84,
-    width: 420,
-    maxWidth: 'calc(100vw - 36px)',
-    height: 620,
-    maxHeight: 'calc(100vh - 120px)',
-    borderRadius: 18,
-    border: '1px solid rgba(4, 60, 140, 0.18)',
-    background: '#FFFFFF',
-    color: '#0B1B3A',
-    zIndex: 9999,
-    overflow: 'hidden',
-    boxShadow: '0 18px 52px rgba(0,0,0,0.22)',
-    display: 'flex',
-    flexDirection: 'column',
-    animation: 'utkccChatIn 220ms ease-out',
-    transformOrigin: 'bottom right',
-  },
-  header: {
-    padding: '14px 16px 12px',
-    borderBottom: '1px solid rgba(255,255,255,0.18)',
-    background: UTKCC_BLUE,
-    color: '#FFFFFF',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: 12,
-  },
-  title: {
-    fontSize: 14,
-    fontWeight: 800,
-    letterSpacing: 0.2,
-  },
-  subtitle: {
-    fontSize: 12,
-    opacity: 0.92,
-  },
-  langWrap: {
-    display: 'flex',
-    gap: 8,
-    alignItems: 'center',
-  },
-  langBtn: {
-    padding: '8px 12px',
-    minWidth: 74,
-    height: 34,
-    borderRadius: 999,
-    border: '1px solid rgba(255,255,255,0.32)',
-    background: 'rgba(255,255,255,0.14)',
-    color: '#FFFFFF',
-    fontSize: 12,
-    fontWeight: 700,
-    cursor: 'pointer',
-    opacity: 0.92,
-    whiteSpace: 'nowrap',
-    lineHeight: '18px',
-    transition: 'transform 140ms ease, background 140ms ease, opacity 140ms ease',
-  },
-  langBtnActive: {
-    background: '#FFFFFF',
-    color: UTKCC_BLUE,
-    border: '1px solid rgba(255,255,255,0.65)',
-    opacity: 1,
-  },
-  closeBtn: {
-    width: 36,
-    height: 36,
-    borderRadius: 12,
-    border: '1px solid rgba(255,255,255,0.32)',
-    background: 'rgba(255,255,255,0.12)',
-    color: '#FFFFFF',
-    fontSize: 20,
-    cursor: 'pointer',
-    lineHeight: '34px',
-    transition: 'transform 140ms ease, background 140ms ease, opacity 140ms ease',
-  },
-  body: {
-    padding: 16,
-    overflowY: 'auto',
-    flex: 1,
-    background: '#FFFFFF',
-  },
-  bubble: {
-    padding: '11px 12px',
-    borderRadius: 16,
-    lineHeight: 1.45,
-    fontSize: 13,
-    whiteSpace: 'pre-wrap',
-    overflowWrap: 'anywhere',
-    wordBreak: 'break-word',
-    minWidth: 0,
-  },
-  bubbleBot: {
-    alignSelf: 'flex-start',
-    background: '#F5F7FB',
-    border: '1px solid rgba(11, 27, 58, 0.08)',
-    color: '#0B1B3A',
-    maxWidth: '92%',
-  },
-  bubbleUser: {
-    alignSelf: 'flex-end',
-    background: UTKCC_BLUE,
-    border: '1px solid rgba(4, 60, 140, 0.35)',
-    color: '#FFFFFF',
-    maxWidth: '92%',
-  },
-  sourcesWrap: {
-    marginTop: 4,
-    padding: '10px 12px',
-    borderRadius: 16,
-    border: '1px solid rgba(4, 60, 140, 0.14)',
-    background: 'rgba(4, 60, 140, 0.04)',
-    maxWidth: '92%',
-  },
-  sourcesTitle: {
-    fontSize: 12,
-    fontWeight: 800,
-    marginBottom: 8,
-    color: '#0B1B3A',
-  },
-  sourcesList: {
-    display: 'flex',
-    flexWrap: 'wrap',
-    gap: 10,
-  },
-  sourceLink: {
-    fontSize: 12,
-    color: UTKCC_BLUE,
-    textDecoration: 'underline',
-    overflowWrap: 'anywhere',
-    wordBreak: 'break-word',
-  },
-  messageLink: {
-    color: 'inherit',
-    fontWeight: 800,
-    textDecoration: 'underline',
-    textUnderlineOffset: 2,
-    overflowWrap: 'anywhere',
-    wordBreak: 'break-word',
-  },
-  followUps: {
-    display: 'flex',
-    flexWrap: 'wrap',
-    gap: 8,
-    marginTop: 2,
-  },
-  followUpBtn: {
-    border: '1px solid rgba(4, 60, 140, 0.16)',
-    background: 'rgba(4, 60, 140, 0.04)',
-    color: UTKCC_BLUE,
-    borderRadius: 999,
-    padding: '8px 10px',
-    fontSize: 11,
-    fontWeight: 700,
-    cursor: 'pointer',
-    transition: 'transform 140ms ease, background 140ms ease',
-  },
-  footer: {
-    padding: 12,
-    borderTop: '1px solid rgba(11, 27, 58, 0.08)',
-    display: 'flex',
-    gap: 10,
-    alignItems: 'center',
-    background: '#FFFFFF',
-  },
-  input: {
-    flex: 1,
-    height: 44,
-    borderRadius: 14,
-    border: '1px solid rgba(11, 27, 58, 0.12)',
-    background: '#FFFFFF',
-    color: '#0B1B3A',
-    padding: '0 12px',
-    outline: 'none',
-    fontSize: 13,
-    transition: 'border-color 140ms ease, box-shadow 140ms ease',
-  },
-  send: {
-    height: 44,
-    padding: '0 16px',
-    borderRadius: 14,
-    border: '1px solid rgba(4, 60, 140, 0.25)',
-    background: UTKCC_BLUE,
-    color: '#FFFFFF',
-    cursor: 'pointer',
-    fontSize: 13,
-    fontWeight: 800,
-    transition: 'transform 140ms ease, filter 140ms ease, opacity 140ms ease',
-  },
-  sendDisabled: {
-    opacity: 0.5,
-    cursor: 'not-allowed',
-  },
-  disclaimer: {
-    padding: '0 14px 14px',
-    fontSize: 11,
-    color: '#0B1B3A',
-    opacity: 0.65,
-    background: '#FFFFFF',
-  },
-};
+// Kacy's round mark: the club logo in a white circle (the logo has a white
+// fill, so it can't be recoloured white on blue).
+function KacyAvatar({ size = 'sm' }: { size?: 'sm' | 'lg' }) {
+  const box = size === 'lg' ? 'h-9 w-9' : 'h-6 w-6';
+  const logo = size === 'lg' ? 'h-5 w-5' : 'h-3.5 w-3.5';
+  return (
+    <span
+      aria-hidden="true"
+      className={`flex shrink-0 items-center justify-center rounded-full bg-white ring-1 ring-inset ring-slate-200 ${box}`}
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={kacyLogo.src} alt="" className={logo} />
+    </span>
+  );
+}
