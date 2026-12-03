@@ -349,6 +349,12 @@ export default function SponsorsMap({ sponsors }: { sponsors: Sponsor[] }) {
           },
         )
         .on('popupopen', () => setActive(sponsor.name));
+      // bindPopup makes a pin click toggle its popup. Some browsers (iOS
+      // Safari in particular) can deliver one tap as two clicks, which opens
+      // the popup and closes it straight away. A pin click only ever opens
+      // it; the close button or a click on the map closes it.
+      marker.off('click');
+      marker.on('click', () => marker.openPopup());
       marker.addTo(layer);
       markersRef.current.set(sponsor.name, marker);
     });
