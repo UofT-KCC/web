@@ -1,7 +1,13 @@
+import { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import PageIntro from '@/components/pageIntro';
 import PostCaption from './postCaption';
+
+export const metadata: Metadata = {
+  title: 'Newsletter',
+  alternates: { canonical: '/newsletter' },
+};
 
 const instagramLink = 'https://www.instagram.com/utkccmedia/';
 
@@ -21,7 +27,13 @@ const latestIssue = {
 
 function InstagramIcon({ className = 'h-4 w-4' }: { className?: string }) {
   return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" className={`${className} fill-none`} stroke="currentColor" strokeWidth="1.8">
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      className={`${className} fill-none`}
+      stroke="currentColor"
+      strokeWidth="1.8"
+    >
       <rect x="3" y="3" width="18" height="18" rx="5" />
       <circle cx="12" cy="12" r="4" />
       <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
@@ -31,9 +43,17 @@ function InstagramIcon({ className = 'h-4 w-4' }: { className?: string }) {
 
 const actionIcons = [
   // heart
-  <path key="heart" d="M12 20s-7.5-4.6-9.2-9.4C1.6 7.2 3.9 4 7.2 4c2 0 3.4 1.1 4.8 2.9C13.4 5.1 14.8 4 16.8 4c3.3 0 5.6 3.2 4.4 6.6C19.5 15.4 12 20 12 20Z" strokeLinejoin="round" />,
+  <path
+    key="heart"
+    d="M12 20s-7.5-4.6-9.2-9.4C1.6 7.2 3.9 4 7.2 4c2 0 3.4 1.1 4.8 2.9C13.4 5.1 14.8 4 16.8 4c3.3 0 5.6 3.2 4.4 6.6C19.5 15.4 12 20 12 20Z"
+    strokeLinejoin="round"
+  />,
   // comment
-  <path key="comment" d="M20.5 11.5a8.5 8.5 0 0 1-12.3 7.6L3.5 20.5l1.4-4.6A8.5 8.5 0 1 1 20.5 11.5Z" strokeLinejoin="round" />,
+  <path
+    key="comment"
+    d="M20.5 11.5a8.5 8.5 0 0 1-12.3 7.6L3.5 20.5l1.4-4.6A8.5 8.5 0 1 1 20.5 11.5Z"
+    strokeLinejoin="round"
+  />,
   // share
   <g key="share">
     <path d="m21 3-7.7 18-3.6-7.1L3 10.8 21 3Z" strokeLinejoin="round" />
@@ -56,8 +76,12 @@ function PostHeader({ className }: { className: string }) {
         height={32}
         className="h-8 w-8 shrink-0 rounded-full object-cover"
       />
-      <span className="text-[13px] font-semibold text-slate-900 group-hover:text-slate-600">utkccmedia</span>
-      <span className="ml-auto text-[13px] font-semibold text-[#0095f6]">팔로우</span>
+      <span className="text-[13px] font-semibold text-slate-900 group-hover:text-slate-600">
+        utkccmedia
+      </span>
+      <span className="ml-auto text-[13px] font-semibold text-[#0095f6]">
+        팔로우
+      </span>
     </Link>
   );
 }
@@ -66,11 +90,24 @@ function PostActions({ className = '' }: { className?: string }) {
   return (
     <div className={`items-center gap-4 text-slate-900 ${className}`}>
       {actionIcons.map((icon, i) => (
-        <svg key={i} aria-hidden="true" viewBox="0 0 24 24" className="h-6 w-6 fill-none" stroke="currentColor" strokeWidth="1.8">
+        <svg
+          key={i}
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          className="h-6 w-6 fill-none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+        >
           {icon}
         </svg>
       ))}
-      <svg aria-hidden="true" viewBox="0 0 24 24" className="ml-auto h-6 w-6 fill-none" stroke="currentColor" strokeWidth="1.8">
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        className="ml-auto h-6 w-6 fill-none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+      >
         <path d="M6.5 4.5h11v16L12 17l-5.5 3.5v-16Z" strokeLinejoin="round" />
       </svg>
     </div>
@@ -84,19 +121,23 @@ export default function Newsletter() {
       pageSlogan={
         <div className="text-3xl font-bold leading-[1.08] tracking-tight text-black lg:text-6xl">
           우리의 새 소식을
-          <span className="block whitespace-nowrap text-kcc-theme">피드에서 만나요</span>
+          <span className="block whitespace-nowrap text-kcc-theme">
+            피드에서 만나요
+          </span>
         </div>
       }
       pageExp={
         <div className="max-w-2xl space-y-4 text-sm leading-relaxed text-kcc-gray lg:text-base lg:leading-relaxed">
           <p>
-            캐나다 증시부터 환율까지. 우리 생활과 맞닿은 이번 주 경제 소식을 KCC만의
-            시선으로 쉽고 재미있게 정리해 드려요.
+            캐나다 증시부터 환율까지. 우리 생활과 맞닿은 이번 주 경제 소식을
+            KCC만의 시선으로 쉽고 재미있게 정리해 드려요.
           </p>
           <p>
             뉴스레터는 인스타그램에{' '}
-            <strong className="font-bold text-kcc-theme">매주 일요일 9시</strong>에
-            업로드됩니다. 가볍게 넘겨보고, 필요한 정보는 저장해두세요.
+            <strong className="font-bold text-kcc-theme">
+              매주 일요일 9시
+            </strong>
+            에 업로드됩니다. 가볍게 넘겨보고, 필요한 정보는 저장해두세요.
           </p>
           <div className="flex flex-wrap justify-center gap-2 pt-2 lg:justify-start">
             <Link
@@ -133,9 +174,15 @@ export default function Newsletter() {
               priority
             />
             {/* carousel dots */}
-            <span className="absolute inset-x-0 bottom-3 flex justify-center gap-1" aria-hidden="true">
+            <span
+              className="absolute inset-x-0 bottom-3 flex justify-center gap-1"
+              aria-hidden="true"
+            >
               {Array.from({ length: latestIssue.slideCount }).map((_, i) => (
-                <span key={i} className={`h-1.5 w-1.5 rounded-full ${i === 0 ? 'bg-white' : 'bg-white/45'}`} />
+                <span
+                  key={i}
+                  className={`h-1.5 w-1.5 rounded-full ${i === 0 ? 'bg-white' : 'bg-white/45'}`}
+                />
               ))}
             </span>
           </Link>

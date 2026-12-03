@@ -1,35 +1,22 @@
 import { MetadataRoute } from 'next';
 import { METADATA_SAVES } from '@/lib/metadata';
 
+// Every public page. locationOrigin already ends in "/", so paths are joined
+// with new URL() rather than string concatenation (which gave "//about").
+const pages = [
+  '/',
+  '/about',
+  '/events',
+  '/executives',
+  '/sponsors',
+  '/resources',
+  '/newsletter',
+  '/contact',
+];
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url: METADATA_SAVES.locationOrigin,
-      lastModified: new Date(),
-    },
-    {
-      url: `${METADATA_SAVES.locationOrigin}/about`,
-      lastModified: new Date(),
-    },
-    {
-      url: `${METADATA_SAVES.locationOrigin}/events`,
-      lastModified: new Date(),
-    },
-    {
-      url: `${METADATA_SAVES.locationOrigin}/executives`,
-      lastModified: new Date(),
-    },
-    {
-      url: `${METADATA_SAVES.locationOrigin}/sponsors`,
-      lastModified: new Date(),
-    },
-    {
-      url: `${METADATA_SAVES.locationOrigin}/resources`,
-      lastModified: new Date(),
-    },
-    {
-      url: `${METADATA_SAVES.locationOrigin}/newsletter`,
-      lastModified: new Date(),
-    },
-  ];
+  return pages.map(path => ({
+    url: new URL(path, METADATA_SAVES.locationOrigin).toString(),
+    lastModified: new Date(),
+  }));
 }

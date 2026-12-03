@@ -32,12 +32,8 @@ export const metadata: Metadata = {
     viewportFit: 'cover',
   },
   metadataBase: new URL(METADATA_SAVES.locationOrigin),
-  alternates: {
-    canonical: '/',
-    languages: {
-      'ko-KR': '/',
-    },
-  },
+  // Each page sets its own canonical URL. One set here would be inherited by
+  // every page and tell Google they're all copies of the homepage.
   colorScheme: 'only light',
   openGraph: {
     title: {
@@ -49,14 +45,14 @@ export const metadata: Metadata = {
     description: METADATA_SAVES.siteDescription,
     type: 'website',
   },
+  // Search engines may list every page and follow its links. (The beta site
+  // stays out of search through the beta gate in middleware.ts.)
   robots: {
-    index: false,
+    index: true,
     follow: true,
-    nocache: true,
     googleBot: {
       index: true,
-      follow: false,
-      noimageindex: true,
+      follow: true,
       'max-video-preview': -1,
       'max-image-preview': 'large',
       'max-snippet': -1,

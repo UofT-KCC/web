@@ -8,6 +8,7 @@ import CountUp from './countUp';
 
 export const metadata: Metadata = {
   title: 'About',
+  alternates: { canonical: '/about' },
 };
 
 // The two numbers count up when they scroll into view (see CountUp). The
