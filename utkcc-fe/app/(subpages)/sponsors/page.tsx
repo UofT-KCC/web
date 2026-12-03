@@ -13,6 +13,7 @@ import {
 
 export const metadata: Metadata = {
   title: 'Sponsors',
+  alternates: { canonical: '/sponsors' },
 };
 
 // Kept short so each hint fits on one line inside a third of the guide card.

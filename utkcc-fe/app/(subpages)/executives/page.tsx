@@ -11,6 +11,7 @@ import { KCC_TH_NOW } from '@/data/change-annually-data';
 
 export const metadata: Metadata = {
   title: 'Executives',
+  alternates: { canonical: '/executives' },
 };
 
 // Every department is listed one after another, so the whole team reads in a
