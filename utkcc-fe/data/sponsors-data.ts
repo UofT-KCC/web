@@ -14,6 +14,18 @@ export const sponsorCategories = {
 
 export type SponsorCategory = keyof typeof sponsorCategories;
 
+/**
+ * 티켓 뒷면 "이용 조건" 창에 보이는 한 줄.
+ * items는 칩으로 (지점, 제외 메뉴처럼 짧은 목록), text는 문장으로 보여요.
+ * 제외 항목처럼 '안 되는 것' 목록은 excluded: true로 회색 칩이 돼요.
+ */
+export type SponsorTerm = {
+  label: string;
+  items?: string[];
+  text?: string;
+  excluded?: boolean;
+};
+
 export const sponsorData: {
   name: string;
   exp: string;
@@ -34,6 +46,11 @@ export const sponsorData: {
    */
   lat?: number;
   lng?: number;
+  /**
+   * 조건이 많은 혜택만 적어주세요. 있으면 티켓 뒷면에 "이용 조건" 버튼이 생겨요.
+   * 내부용 정보(계약 기간, 촬영 일정, 담당자 등)는 넣지 마세요.
+   */
+  terms?: SponsorTerm[];
 }[] = [
   // 20th sponsors
   {
@@ -169,14 +186,45 @@ export const sponsorData: {
   // 21st sponsors
   {
     name: 'Haidilao',
-    exp: 'Haidilao Hot Pot - Toronto Downtown',
+    exp: 'Haidilao Hot Pot - 4 GTA Locations',
     category: 'dining',
     imageSrc: '/assets/images/sponsors/haidilao.jpg',
     websiteUrl: 'https://www.instagram.com/haidilaohotpottorontodt/',
     locationUrl:
       'https://www.google.com/maps/search/?api=1&query=Haidilao+Hot+Pot+Toronto+Downtown+237+Yonge+St',
+    discount: '20%',
+    benefitNote: '대상 메뉴 · 4개 지점 매일',
     address: '237 Yonge St.',
     lat: 43.6545889,
     lng: -79.3799613,
+    terms: [
+      {
+        label: '지점',
+        items: ['Downtown Toronto', 'Markham', 'Scarborough', 'Mississauga'],
+        text: '매일 이용할 수 있어요 (주말·공휴일 포함).',
+      },
+      {
+        label: '할인에서 제외되는 메뉴',
+        excluded: true,
+        items: [
+          '탕 베이스',
+          '소스바',
+          '음료·주류',
+          '애피타이저',
+          '주식류',
+          '프로모션·특가 메뉴',
+          '할인가(취소선) 메뉴',
+          '제철 해산물',
+        ],
+      },
+      {
+        label: '중복 할인',
+        text: '다른 할인·프로모션·바우처와 함께 쓸 수 없어요. 현금·메뉴·생일 바우처도 포함돼요.',
+      },
+      {
+        label: '이용 방법',
+        text: '결제 전에 이름이 적힌 디지털 멤버십 카드를 보여주세요. 요청하면 이름이 같은 유효한 신분증도 함께 보여줘야 해요.',
+      },
+    ],
   },
 ];

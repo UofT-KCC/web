@@ -16,6 +16,7 @@ import {
 } from './sponsorIcons';
 import { categoryDots } from './sponsorCategoryStyles';
 import SponsorsMap from './sponsorsMap';
+import SponsorTermsButton from './sponsorTerms';
 
 type Sponsor = (typeof sponsorData)[number];
 type Filter = SponsorCategory | 'all';
@@ -123,6 +124,7 @@ function SponsorDetailCard({
     discount,
     benefitNote,
     address,
+    terms,
   } = sponsor;
   const isInstagram = websiteUrl.includes('instagram.com');
   const [flipped, setFlipped] = useState(false);
@@ -249,16 +251,30 @@ function SponsorDetailCard({
                         {benefitNote}
                       </p>
                     )}
-                    {address && (
-                      <Link
-                        href={locationUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-1.5 inline-flex items-center gap-1 text-xs text-white/75 underline-offset-4 hover:text-white hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
-                      >
-                        <PinIcon className="h-3.5 w-3.5" />
-                        {address}
-                      </Link>
+                    {(address || terms?.length) && (
+                      <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">
+                        {address && (
+                          <Link
+                            href={locationUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 text-xs text-white/75 underline-offset-4 hover:text-white hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+                          >
+                            <PinIcon className="h-3.5 w-3.5" />
+                            {address}
+                          </Link>
+                        )}
+                        {/* Perks with more rules than fit here open the
+                            full list. */}
+                        {!!terms?.length && (
+                          <SponsorTermsButton
+                            name={name}
+                            discount={discount}
+                            benefitNote={benefitNote}
+                            terms={terms}
+                          />
+                        )}
+                      </div>
                     )}
                   </div>
                 </>
