@@ -1,7 +1,6 @@
 import Image from 'next/image';
 import { getPlaiceholder } from 'plaiceholder';
 import PresidentModalButton from './presidentModal';
-import SmallLogoImage from '@/public/assets/images/logo-nav.png';
 import { deptList, execData } from '@/data/executives-data';
 
 // Member cards and grouping, shared by the Executives page and the homepage's
@@ -52,32 +51,16 @@ async function ExecutiveCell({
   if (variant === 'badge') {
     return (
       <article className="group relative flex h-[210px] overflow-hidden rounded-2xl border border-gray-200/80 bg-white text-left shadow-[0_10px_26px_-12px_rgba(5,60,140,0.22)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_32px_-14px_rgba(5,60,140,0.3)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-        <div className="flex min-w-0 flex-1 flex-col px-6 pb-8 pt-5">
-          <div className="flex items-center gap-1.5">
-            <Image
-              src={SmallLogoImage}
-              alt=""
-              width={20}
-              height={20}
-              className="h-5 w-5"
-            />
-            <span className="text-[10px] font-bold tracking-[0.2em] text-kcc-theme">
-              UTKCC
-            </span>
-          </div>
-          <div className="mt-3.5">
-            <div className="text-2xl font-bold leading-tight tracking-[0.18em] text-black">
+        {/* Just the person: name, role and program, centred in the card. */}
+        <div className="flex min-w-0 flex-1 flex-col justify-center px-6 pb-3">
+          <div>
+            <div className="text-[26px] font-bold leading-tight tracking-[0.12em] text-slate-950">
               {name}
             </div>
-            <div
-              className={`mt-1 text-[10px] uppercase tracking-[0.16em] ${getRoleClass(
-                position,
-              )}`}
-            >
+            <div className="mt-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-kcc-theme">
               {formatPosition(position)}
             </div>
-            <div className="mt-2.5 h-px w-12 bg-kcc-theme/70" />
-            <div className="mt-2.5 line-clamp-2 text-xs capitalize leading-snug text-kcc-gray/60">
+            <div className="mt-4 line-clamp-2 text-xs capitalize leading-relaxed text-slate-500">
               {program}
             </div>
             {intro !== undefined && intro.length !== 0 && (
@@ -109,7 +92,7 @@ async function ExecutiveCell({
         {/* The badge's coloured strip, with a lighter fold on the right. */}
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-3.5 bg-kcc-theme"
+          className="absolute inset-x-0 bottom-0 h-2.5 bg-kcc-theme"
         >
           <span className="absolute inset-y-0 right-0 w-32 bg-[#2a63b8] [clip-path:polygon(38%_0,100%_0,100%_100%,0_100%)]" />
         </div>
