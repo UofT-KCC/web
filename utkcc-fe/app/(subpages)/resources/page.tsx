@@ -7,6 +7,7 @@ import {
 
 export const metadata: Metadata = {
   title: 'Resources',
+  alternates: { canonical: '/resources' },
 };
 
 export const revalidate = 3600;

@@ -8,6 +8,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: '/',
       disallow: '/private/',
     },
-    sitemap: `${METADATA_SAVES.locationOrigin}/sitemap.xml`,
+    sitemap: new URL('/sitemap.xml', METADATA_SAVES.locationOrigin).toString(),
   };
 }

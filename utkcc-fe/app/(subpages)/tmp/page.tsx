@@ -1,4 +1,10 @@
+import { Metadata } from 'next';
 import Link from 'next/link';
+
+// A test page, kept out of search.
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+};
 
 interface TmpProps {
   searchParams: Record<string, string> | undefined;
