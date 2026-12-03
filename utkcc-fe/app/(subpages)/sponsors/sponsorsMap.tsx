@@ -341,7 +341,9 @@ export default function SponsorsMap({ sponsors }: { sponsors: Sponsor[] }) {
         .bindPopup(
           popupElement(sponsor),
           {
-            className: 'sponsor-popup',
+            // Not "sponsor-popup": ad blockers (EasyList) hide that class on
+            // every site, which left the card invisible for their users.
+            className: 'kcc-place-card',
             closeButton: true,
             autoPanPaddingTopLeft: [16, 56],
             // Right side clears the zoom and locate buttons.
