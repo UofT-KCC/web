@@ -74,6 +74,7 @@ export default function ChatDeptQna({
   initialDept,
   qnaList,
   loadError,
+  leaving = false,
   onBack,
   onSend,
 }: {
@@ -82,6 +83,8 @@ export default function ChatDeptQna({
   /** null while loading */
   qnaList: DeptQna[] | null;
   loadError: boolean;
+  /** True while the view plays its exit, just before it closes. */
+  leaving?: boolean;
   onBack: () => void;
   /** Sends the question; throws if it couldn't. */
   onSend: (deptKey: string, question: string) => Promise<void>;
@@ -151,11 +154,23 @@ export default function ChatDeptQna({
       : t.answered;
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col animate-[utkccQnaIn_200ms_ease-out]">
+    <div
+      className={`flex min-h-0 flex-1 flex-col motion-reduce:animate-none ${
+        leaving
+          ? 'pointer-events-none animate-[utkccQnaOut_170ms_cubic-bezier(0.4,0,1,1)_forwards]'
+          : 'animate-[utkccQnaIn_260ms_cubic-bezier(0.22,1,0.36,1)]'
+      }`}
+    >
+      {/* Slides in from the right like a page pushed onto the chat, and back
+          out the same way. */}
       <style>{`
         @keyframes utkccQnaIn {
-          from { opacity: 0; transform: translateX(8px); }
+          from { opacity: 0; transform: translateX(14px); }
           to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes utkccQnaOut {
+          from { opacity: 1; transform: translateX(0); }
+          to { opacity: 0; transform: translateX(14px); }
         }
       `}</style>
 

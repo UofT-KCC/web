@@ -180,6 +180,12 @@ export default function ChatWindow({
   const [deptOffer, setDeptOffer] = useState<string | null>(null);
   const [qnaList, setQnaList] = useState<DeptQna[] | null>(null);
   const [qnaLoadError, setQnaLoadError] = useState(false);
+  // The Q&A plays a short exit before it unmounts, and the chat slides back
+  // in only when it's returning from the Q&A (not when the panel opens).
+  const [qnaLeaving, setQnaLeaving] = useState(false);
+  const [chatReturning, setChatReturning] = useState(false);
+  const leaveTimer = useRef<ReturnType<typeof setTimeout>>();
+  useEffect(() => () => clearTimeout(leaveTimer.current), []);
 
   const [messages, setMessages] = useState<ChatMsg[]>(() => {
     if (initialMessages?.length) return initialMessages;
@@ -222,13 +228,31 @@ export default function ChatWindow({
     const el = listRef.current;
     if (!el) return;
     el.scrollTop = el.scrollHeight;
-  }, [messages, isTyping, open]);
+  }, [messages, isTyping, open, qnaView]);
 
   useEffect(() => {
     setLocalSources(sources);
   }, [sources]);
 
+  function closeQna() {
+    if (qnaLeaving) return;
+    const reduced = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches;
+    setQnaLeaving(true);
+    leaveTimer.current = setTimeout(
+      () => {
+        setQnaView(null);
+        setQnaLeaving(false);
+        setChatReturning(true);
+      },
+      reduced ? 0 : 170,
+    );
+  }
+
   function openQna(dept: string | null) {
+    clearTimeout(leaveTimer.current);
+    setQnaLeaving(false);
     setQnaView({ dept });
     if (qnaList !== null) return;
     fetch('/api/dept-qna')
@@ -380,6 +404,10 @@ export default function ChatWindow({
           from { opacity: 0; transform: translateY(10px) scale(0.985); }
           to { opacity: 1; transform: translateY(0) scale(1); }
         }
+        @keyframes utkccViewBack {
+          from { opacity: 0; transform: translateX(-10px); }
+          to { opacity: 1; transform: translateX(0); }
+        }
         @keyframes utkccChatDot {
           0%, 80%, 100% { opacity: 0.25; transform: translateY(0); }
           40% { opacity: 1; transform: translateY(-2px); }
@@ -464,11 +492,18 @@ export default function ChatWindow({
           initialDept={qnaView.dept}
           qnaList={qnaList}
           loadError={qnaLoadError}
-          onBack={() => setQnaView(null)}
+          leaving={qnaLeaving}
+          onBack={closeQna}
           onSend={sendQnaQuestion}
         />
       ) : (
-        <>
+        <div
+          className={`flex min-h-0 flex-1 flex-col ${
+            chatReturning
+              ? 'animate-[utkccViewBack_240ms_cubic-bezier(0.22,1,0.36,1)] motion-reduce:animate-none'
+              : ''
+          }`}
+        >
           <div ref={listRef} className="flex-1 overflow-y-auto px-4 py-5">
             <div className="flex flex-col gap-2.5">
               {messages.map(m =>
@@ -636,7 +671,7 @@ export default function ChatWindow({
                 : 'Answers may be out of date. Check official posts or Contact.'}
             </p>
           </div>
-        </>
+        </div>
       )}
     </div>
   );
