@@ -747,34 +747,34 @@ html[data-navigating='done'] .navigation-progress {
   box-shadow: 0 0 0 4px rgba(5, 60, 140, 0.3);
 }
 
-.sponsor-popup .leaflet-popup-content-wrapper {
+.kcc-place-card .leaflet-popup-content-wrapper {
   border-radius: 0.75rem;
   box-shadow: 0 18px 40px -16px rgba(5, 60, 140, 0.45);
 }
 
-.sponsor-popup .leaflet-popup-content {
+.kcc-place-card .leaflet-popup-content {
   margin: 14px 16px;
   line-height: inherit;
 }
 
 /* Phones: the map is short, so the card keeps tighter edges. */
 @media (max-width: 639px) {
-  .sponsor-popup .leaflet-popup-content {
+  .kcc-place-card .leaflet-popup-content {
     margin: 11px 12px;
   }
 }
 
-.sponsor-popup a.leaflet-popup-close-button {
+.kcc-place-card a.leaflet-popup-close-button {
   top: 6px;
   right: 6px;
   color: #94a3b8;
 }
 
-.sponsor-popup a.sponsor-pop-go {
+.kcc-place-card a.sponsor-pop-go {
   color: #fff;
 }
 
-.sponsor-popup .sponsor-pop-link {
+.kcc-place-card .sponsor-pop-link {
   color: rgb(5, 60, 140);
 }
 
