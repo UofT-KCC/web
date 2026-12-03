@@ -166,4 +166,17 @@ export const sponsorData: {
     lat: 43.6650263,
     lng: -79.3832655,
   },
+  // 21st sponsors
+  {
+    name: 'Haidilao',
+    exp: 'Haidilao Hot Pot - Toronto Downtown',
+    category: 'dining',
+    imageSrc: '/assets/images/sponsors/haidilao.jpg',
+    websiteUrl: 'https://www.haidilao.com/',
+    locationUrl:
+      'https://www.google.com/maps/search/?api=1&query=Haidilao+Hot+Pot+Toronto+Downtown+237+Yonge+St',
+    address: '237 Yonge St.',
+    lat: 43.6545889,
+    lng: -79.3799613,
+  },
 ];

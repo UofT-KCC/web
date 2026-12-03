@@ -79,7 +79,12 @@ export default function SponsorsDirectory() {
         </div>
       </div>
 
-      <div key={filter} className="mt-6 grid gap-4 sm:gap-5 xl:grid-cols-2">
+      {/* Two columns on laptops. With an odd number of tickets, the last one
+          sits alone in the middle of its row instead of hugging the left. */}
+      <div
+        key={filter}
+        className="mt-6 grid gap-4 sm:gap-5 xl:grid-cols-2 xl:[&>*:last-child:nth-child(odd)]:col-span-2 xl:[&>*:last-child:nth-child(odd)]:w-[calc(50%-10px)] xl:[&>*:last-child:nth-child(odd)]:justify-self-center"
+      >
         {visible.map((sponsor, index) => (
           <SponsorDetailCard
             key={sponsor.name}
