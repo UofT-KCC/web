@@ -246,14 +246,6 @@ export const execData: {
   },
   {
     dept: 'marketing - poster',
-    position: 'manager',
-    name: '최호승',
-    imageSrc: '/assets/images/exec-headshots/최호승.jpg',
-    program: 'Kinesiology',
-    intro: [],
-  },
-  {
-    dept: 'marketing - poster',
     position: 'intern',
     name: '박주원',
     imageSrc: '/assets/images/exec-headshots/박주원.jpg',
