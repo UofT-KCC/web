@@ -124,6 +124,7 @@ function SponsorDetailCard({
     discount,
     discountScope,
     benefitNote,
+    benefitDetail,
     address,
     terms,
   } = sponsor;
@@ -232,15 +233,21 @@ function SponsorDetailCard({
           className="sponsor-face sponsor-face-back cursor-pointer"
         >
           <div className="sponsor-ticket flex h-full flex-col rounded-lg bg-kcc-theme text-white sm:flex-row">
-            <div className="flex min-w-0 flex-1 items-center gap-5 px-5 py-3.5 sm:gap-6 sm:px-6">
+            <div
+              className={`flex min-w-0 flex-1 items-center px-5 py-3.5 sm:gap-6 sm:px-6 ${
+                discountScope ? 'gap-4' : 'gap-5'
+              }`}
+            >
               {discount ? (
                 <>
                   <p className="shrink-0 leading-none">
                     {/* A scoped perk has more to say, so its number is a
                         little smaller. */}
                     <span
-                      className={`block text-5xl font-bold tracking-tight ${
-                        discountScope ? '' : 'sm:text-6xl'
+                      className={`block font-bold tracking-tight ${
+                        discountScope
+                          ? 'text-[44px] leading-none sm:text-5xl sm:leading-none'
+                          : 'text-5xl sm:text-6xl'
                       }`}
                     >
                       {discount}
@@ -249,12 +256,16 @@ function SponsorDetailCard({
                       OFF
                     </span>
                     {discountScope && (
-                      <span className="mt-1.5 block text-[13px] font-bold tracking-tight sm:text-sm">
+                      <span className="mt-1.5 block text-xs text-white/80 sm:text-[13px]">
                         {discountScope}
                       </span>
                     )}
                   </p>
-                  <div className="min-w-0 border-l border-white/20 pl-5 sm:pl-6">
+                  <div
+                    className={`min-w-0 border-l border-white/20 sm:pl-6 ${
+                      discountScope ? 'pl-4' : 'pl-5'
+                    }`}
+                  >
                     <p className="text-[11px] font-bold tracking-[0.16em] text-white/60">
                       {name.toUpperCase()}
                     </p>
@@ -262,11 +273,16 @@ function SponsorDetailCard({
                       <p
                         className={`mt-1 break-keep font-bold ${
                           discountScope
-                            ? 'text-[13px] leading-snug'
+                            ? 'text-[13px] leading-snug sm:text-sm'
                             : 'text-sm sm:text-[15px]'
                         }`}
                       >
                         {benefitNote}
+                      </p>
+                    )}
+                    {benefitDetail && (
+                      <p className="mt-0.5 break-keep text-[11px] leading-snug tracking-tight text-white/70 sm:text-xs">
+                        {benefitDetail}
                       </p>
                     )}
                     {(address || terms?.length) && (
@@ -290,6 +306,7 @@ function SponsorDetailCard({
                             discount={discount}
                             discountScope={discountScope}
                             benefitNote={benefitNote}
+                            benefitDetail={benefitDetail}
                             terms={terms}
                           />
                         )}

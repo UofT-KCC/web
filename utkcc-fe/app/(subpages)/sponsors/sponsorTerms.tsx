@@ -14,12 +14,14 @@ export default function SponsorTermsButton({
   discount,
   discountScope,
   benefitNote,
+  benefitDetail,
   terms,
 }: {
   name: string;
   discount?: string;
   discountScope?: string;
   benefitNote?: string;
+  benefitDetail?: string;
   terms: SponsorTerm[];
 }) {
   const [open, setOpen] = useState(false);
@@ -49,6 +51,7 @@ export default function SponsorTermsButton({
             discount={discount}
             discountScope={discountScope}
             benefitNote={benefitNote}
+            benefitDetail={benefitDetail}
             terms={terms}
             onClose={close}
           />,
@@ -63,6 +66,7 @@ function TermsSheet({
   discount,
   discountScope,
   benefitNote,
+  benefitDetail,
   terms,
   onClose,
 }: {
@@ -70,6 +74,7 @@ function TermsSheet({
   discount?: string;
   discountScope?: string;
   benefitNote?: string;
+  benefitDetail?: string;
   terms: SponsorTerm[];
   onClose: () => void;
 }) {
@@ -131,7 +136,7 @@ function TermsSheet({
               {discount ? 'OFF' : '이용 조건'}
             </span>
             {discount && discountScope && (
-              <span className="text-lg font-bold tracking-tight">
+              <span className="text-base font-normal text-white/80">
                 {discountScope}
               </span>
             )}
@@ -139,6 +144,11 @@ function TermsSheet({
           {benefitNote && (
             <p className="mt-2.5 break-keep text-sm font-bold text-white/90">
               {benefitNote}
+            </p>
+          )}
+          {benefitDetail && (
+            <p className="mt-0.5 break-keep text-[13px] leading-snug text-white/70">
+              {benefitDetail}
             </p>
           )}
           <button
@@ -168,7 +178,7 @@ function TermsSheet({
         </div>
 
         <dl className="divide-y divide-slate-100 overflow-y-auto px-6 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
-          {terms.map(({ label, text, items, excluded }) => (
+          {terms.map(({ label, important, text, items, excluded }) => (
             <div key={label} className="py-4">
               <dt className="text-[11px] font-bold text-slate-400">{label}</dt>
               {items && (
@@ -187,12 +197,17 @@ function TermsSheet({
                   ))}
                 </dd>
               )}
-              {text && (
+              {(important || text) && (
                 <dd
                   className={`break-keep text-sm leading-relaxed text-slate-700 ${
                     items ? 'mt-2' : 'mt-1'
                   }`}
                 >
+                  {important && (
+                    <strong className="font-bold text-slate-900">
+                      {important}{' '}
+                    </strong>
+                  )}
                   {text}
                 </dd>
               )}

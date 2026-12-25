@@ -116,18 +116,19 @@ function popupElement(sponsor: MappedSponsor) {
       headline.append(
         el(
           'div',
-          'mt-1 text-[10px] leading-none sm:text-[11px] sm:leading-none',
+          'mt-1 text-[10px] font-normal leading-none tracking-normal text-white/80 sm:text-[11px] sm:leading-none',
           sponsor.discountScope,
         ),
       );
     }
     deal.append(headline);
-    if (sponsor.benefitNote) {
+    const condition = sponsor.benefitDetail ?? sponsor.benefitNote;
+    if (condition) {
       deal.append(
         el(
           'span',
           'min-w-0 break-keep border-l border-white/20 pl-2 text-[10px] font-bold leading-snug text-white/80 sm:pl-2.5 sm:text-[11px]',
-          sponsor.benefitNote,
+          condition,
         ),
       );
     }

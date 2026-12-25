@@ -17,11 +17,13 @@ export type SponsorCategory = keyof typeof sponsorCategories;
 /**
  * 티켓 뒷면 "이용 조건" 창에 보이는 한 줄.
  * items는 칩으로 (지점, 제외 메뉴처럼 짧은 목록), text는 문장으로 보여요.
+ * 꼭 지켜야 하는 문장은 important에 적으면 text 앞에 굵게 보여요.
  * 제외 항목처럼 '안 되는 것' 목록은 excluded: true로 회색 칩이 돼요.
  */
 export type SponsorTerm = {
   label: string;
   items?: string[];
+  important?: string;
   text?: string;
   excluded?: boolean;
 };
@@ -42,6 +44,11 @@ export const sponsorData: {
   discountScope?: string;
   /** 혜택 조건 (예: '현금 또는 카드 결제 시') */
   benefitNote?: string;
+  /**
+   * 혜택 조건 아래에 작고 연하게 붙는 설명. 조건이 길 때만 나눠서 적어주세요.
+   * 지도 팝업은 좁아서 이 줄만 보여요.
+   */
+  benefitDetail?: string;
   /** 매장 주소 (지도 팝업과 티켓 뒷면에 표시) */
   address?: string;
   /**
@@ -199,7 +206,8 @@ export const sponsorData: {
       'https://www.google.com/maps/search/?api=1&query=Haidilao+Hot+Pot+Toronto+Downtown+237+Yonge+St',
     discount: '20%',
     discountScope: 'Eligible Dishes',
-    benefitNote: '유효한 UTKCC × Haidilao 디지털 멤버십 카드 제시 시',
+    benefitNote: 'UTKCC × Haidilao',
+    benefitDetail: '유효한 디지털 멤버십 카드 제시',
     address: '237 Yonge St.',
     lat: 43.6545889,
     lng: -79.3799613,
@@ -229,7 +237,9 @@ export const sponsorData: {
       },
       {
         label: '이용 방법',
-        text: '결제 전에 이름이 적힌 유효한 UTKCC × Haidilao 디지털 멤버십 카드를 반드시 보여주세요. 요청하면 이름이 같은 유효한 신분증도 함께 보여줘야 해요.',
+        important:
+          '결제 전에 이름이 적힌 유효한 UTKCC × Haidilao 디지털 멤버십 카드를 반드시 보여주세요.',
+        text: '요청하면 이름이 같은 유효한 신분증도 함께 보여줘야 해요.',
       },
     ],
   },
