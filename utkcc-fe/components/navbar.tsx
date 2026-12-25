@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { useState, useEffect, useRef } from 'react';
 import './navbar.css';
 import SmallLogoImage from '@/public/assets/images/logo-nav.png';
+import SantaHat from './season/santaHat';
 import { recruitmentLink, recruitmentOpen } from '@/data/change-annually-data';
 
 export default function NavBar({
@@ -117,6 +118,7 @@ export default function NavBar({
                 priority={true}
                 className="object-scale-down"
               />
+              <SantaHat className="left-[24%] top-[-12%] w-[50%] rotate-[-8deg]" />
             </div>
           </Link>
           <div className="w-8 h-8 ml-auto">
@@ -197,6 +199,7 @@ export default function NavBar({
                 priority={true}
                 className="object-scale-down hover:opacity-70"
               />
+              <SantaHat className="left-[24%] top-[-12%] w-[50%] rotate-[-8deg]" />
             </div>
           </Link>
           <div
