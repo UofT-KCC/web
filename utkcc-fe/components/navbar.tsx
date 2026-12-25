@@ -118,7 +118,7 @@ export default function NavBar({
                 priority={true}
                 className="object-scale-down"
               />
-              <SantaHat className="left-[24%] top-[-12%] w-[50%] rotate-[-8deg]" />
+              <SantaHat className="left-[23%] top-[-15%] w-[52%] rotate-[-9deg]" />
             </div>
           </Link>
           <div className="w-8 h-8 ml-auto">
@@ -199,7 +199,7 @@ export default function NavBar({
                 priority={true}
                 className="object-scale-down hover:opacity-70"
               />
-              <SantaHat className="left-[24%] top-[-12%] w-[50%] rotate-[-8deg]" />
+              <SantaHat className="left-[23%] top-[-15%] w-[52%] rotate-[-9deg]" />
             </div>
           </Link>
           <div

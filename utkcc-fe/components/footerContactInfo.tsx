@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { kccEmail } from '@/data/change-annually-data';
 import SeasonGreeting from './season/seasonGreeting';
+import SnowCap from './season/snowCap';
 import Snowfall from './season/snowfall';
 
 export const socialLinks: {
@@ -36,13 +37,14 @@ export const socialLinks: {
 export default function FooterContactInfo() {
   return (
     <div className="relative overflow-hidden bg-kcc-theme px-8 py-12 text-white lg:px-32 lg:py-16">
-      <Snowfall on="dark" density={0.5} className="opacity-50" />
+      <Snowfall on="dark" density={0.7} className="opacity-80" />
       <div className="relative mx-auto w-full max-w-6xl">
         <div className="grid gap-10 xl:grid-cols-[minmax(0,1fr)_auto] xl:gap-16">
-          <p className="text-2xl font-medium leading-[1.15] tracking-tight lg:text-[32px]">
+          <p className="season-under-snow relative text-2xl font-medium leading-[1.15] tracking-tight lg:text-[32px]">
             University of Toronto
             <br />
             Korean Commerce Community
+            <SnowCap />
           </p>
 
           <div className="grid gap-10 sm:grid-cols-2 lg:gap-20">
