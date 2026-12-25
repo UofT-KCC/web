@@ -4,6 +4,10 @@ import Image from 'next/image';
 import logoBody from '@/public/assets/images/intro/logo-body.png';
 import logoInner from '@/public/assets/images/intro/logo-inner.png';
 import logoOuter from '@/public/assets/images/intro/logo-outer.png';
+import SantaHat from '@/components/season/santaHat';
+import SeasonSky from '@/components/season/seasonSky';
+import SnowCap from '@/components/season/snowCap';
+import Snowfall from '@/components/season/snowfall';
 import './entry.css';
 
 const LOGO_SIZES = '(min-width: 1024px) 224px, (min-width: 640px) 192px, 160px';
@@ -34,6 +38,7 @@ export default function Entry() {
         className="absolute left-0 top-0 flex h-[100dvh] w-screen select-none flex-col items-center justify-center overflow-hidden px-6 text-center"
       >
         <div aria-hidden="true" className="intro-backdrop">
+          <SeasonSky />
           <div className="intro-blob intro-blob-a" />
           <div className="intro-blob intro-blob-b" />
           <div className="intro-fade-out" />
@@ -64,13 +69,21 @@ export default function Entry() {
             sizes={LOGO_SIZES}
             className="intro-logo-inner object-contain"
           />
+          <SantaHat
+            shadowOn={[logoBody.src, logoOuter.src, logoInner.src]}
+            className="left-[-7%] top-[-9%] w-[38%] rotate-[-20deg]"
+          />
         </div>
+
+        {/* In front of the logo, behind the text. */}
+        <Snowfall on="light" className="season-snow-settle" />
 
         <h1
           className="intro-line relative mt-6 text-6xl font-bold leading-none tracking-tight text-kcc-theme sm:mt-7 sm:text-7xl lg:text-8xl"
           style={{ animationDelay: '1.6s' }}
         >
           UTKCC
+          <SnowCap />
         </h1>
 
         <p

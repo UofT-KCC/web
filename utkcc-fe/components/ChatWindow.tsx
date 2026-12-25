@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import kacyLogo from '@/public/assets/images/logo-nav.png';
+import SantaHat from './season/santaHat';
 import ChatDeptQna from '@/components/ChatDeptQna';
 import type { DeptQna } from '@/data/dept-qna-data';
 import { deptName, detectDeptQuestion, sendDeptQuestion } from '@/lib/deptQna';
@@ -704,10 +705,13 @@ function KacyAvatar({ size = 'sm' }: { size?: 'sm' | 'lg' }) {
   return (
     <span
       aria-hidden="true"
-      className={`flex shrink-0 items-center justify-center rounded-full bg-white ring-1 ring-inset ring-slate-200 ${box}`}
+      className={`relative flex shrink-0 items-center justify-center rounded-full bg-white ring-1 ring-inset ring-slate-200 ${box}`}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={kacyLogo.src} alt="" className={logo} />
+      {size === 'lg' && (
+        <SantaHat className="left-[-9%] top-[-12%] w-[54%] rotate-[-28deg]" />
+      )}
     </span>
   );
 }
