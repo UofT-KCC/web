@@ -136,7 +136,7 @@ function TermsSheet({
               {discount ? 'OFF' : '이용 조건'}
             </span>
             {discount && discountScope && (
-              <span className="text-base font-normal text-white/80">
+              <span className="text-xs font-medium uppercase tracking-[0.12em] text-white/80">
                 {discountScope}
               </span>
             )}
@@ -197,17 +197,21 @@ function TermsSheet({
                   ))}
                 </dd>
               )}
-              {(important || text) && (
+              {/* Gmarket Sans Bold turns heavy in small Korean text, so the rule
+                  that matters stands out by colour instead of weight. */}
+              {important && (
+                <dd className="mt-1.5 break-keep text-sm font-medium leading-relaxed text-kcc-theme">
+                  {important}
+                </dd>
+              )}
+              {text && (
                 <dd
-                  className={`break-keep text-sm leading-relaxed text-slate-700 ${
-                    items ? 'mt-2' : 'mt-1'
+                  className={`break-keep leading-relaxed ${
+                    important
+                      ? 'mt-1 text-[13px] text-slate-500'
+                      : `text-sm text-slate-700 ${items ? 'mt-2' : 'mt-1'}`
                   }`}
                 >
-                  {important && (
-                    <strong className="font-bold text-slate-900">
-                      {important}{' '}
-                    </strong>
-                  )}
                   {text}
                 </dd>
               )}
