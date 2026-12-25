@@ -17,7 +17,7 @@ export type SponsorCategory = keyof typeof sponsorCategories;
 /**
  * 티켓 뒷면 "이용 조건" 창에 보이는 한 줄.
  * items는 칩으로 (지점, 제외 메뉴처럼 짧은 목록), text는 문장으로 보여요.
- * 꼭 지켜야 하는 문장은 important에 적으면 text 위에 파란색으로 강조돼요.
+ * 꼭 지켜야 하는 문장은 important에 적으면 text 앞에 굵게 보여요.
  * 제외 항목처럼 '안 되는 것' 목록은 excluded: true로 회색 칩이 돼요.
  */
 export type SponsorTerm = {

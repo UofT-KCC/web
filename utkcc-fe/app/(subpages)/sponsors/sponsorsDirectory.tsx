@@ -256,7 +256,7 @@ function SponsorDetailCard({
                       OFF
                     </span>
                     {discountScope && (
-                      <span className="mt-2 block whitespace-nowrap text-[9px] font-medium uppercase tracking-[0.08em] text-white/80 sm:text-[10px]">
+                      <span className="mt-1.5 block whitespace-nowrap text-xs font-bold sm:text-[13px]">
                         {discountScope}
                       </span>
                     )}

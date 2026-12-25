@@ -116,7 +116,7 @@ function popupElement(sponsor: MappedSponsor) {
       headline.append(
         el(
           'div',
-          'mt-1.5 text-[8px] font-medium uppercase leading-none tracking-[0.06em] text-white/80 sm:text-[9px] sm:leading-none',
+          'mt-1 text-[10px] leading-none sm:text-[11px] sm:leading-none',
           sponsor.discountScope,
         ),
       );
