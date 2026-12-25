@@ -71,7 +71,7 @@ export default function Entry() {
           />
           <SantaHat
             shadowOn={[logoBody.src, logoOuter.src, logoInner.src]}
-            className="left-[28%] top-[-18.4%] w-[46%] rotate-[-9deg]"
+            className="left-[-7%] top-[-9%] w-[38%] rotate-[-20deg]"
           />
         </div>
 
