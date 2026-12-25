@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 92" fill="none">
+  <defs>
+    <linearGradient id="felt" x1="30" y1="14" x2="92" y2="74" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#DB4A50"/>
+      <stop offset="0.55" stop-color="#C5303A"/>
+      <stop offset="1" stop-color="#A3222D"/>
+    </linearGradient>
+    <linearGradient id="fur" x1="0" y1="60" x2="0" y2="88" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="0.6" stop-color="#F5F8FD"/>
+      <stop offset="1" stop-color="#D3DEEE"/>
+    </linearGradient>
+    <radialGradient id="pom" cx="0.4" cy="0.32" r="0.75">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="0.6" stop-color="#F3F7FD"/>
+      <stop offset="1" stop-color="#CBD8EA"/>
+    </radialGradient>
+  </defs>
+  <!-- felt: rises from the brim and flops over to the right -->
+  <path d="M16 70C20 42 34 12 60 8c22-3 40 12 48 38 1 4-6 7-9 3-5-7-11-11-17-12 6 10 9 21 10 33Z" fill="url(#felt)"/>
+  <!-- the fold where the tip turns over -->
+  <path d="M82 37c-7-6-15-8-23-6 9 1 17 5 23 13 4 7 7 15 8 26h2c-1-12-4-23-10-33Z" fill="#8E1B26" opacity="0.38"/>
+  <path d="M30 58c4-18 13-33 26-40" stroke="#F08A8A" stroke-width="2.4" stroke-linecap="round" opacity="0.45"/>
+  <!-- brim -->
+  <path d="M14 63c3-3 7-3 10-2 4-3 9-3 13-1 4-2 9-2 13 0 4-2 9-2 13 0 4-2 9-2 13 1 4-2 9-1 12 1 5-1 10 3 10 9 1 7-3 13-9 13-4 3-9 3-13 1-4 3-9 3-13 1-4 2-9 2-13 0-4 2-9 2-13-1-4 2-9 1-12-1-6 2-12 0-14-6-3-6-1-12 3-15Z" fill="url(#fur)" stroke="#C3D1E5" stroke-width="0.9"/>
+  <!-- pompom -->
+  <circle cx="105" cy="52" r="10.5" fill="url(#pom)" stroke="#C3D1E5" stroke-width="0.9"/>
+</svg>

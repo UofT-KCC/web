@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import { kccEmail } from '@/data/change-annually-data';
+import SeasonGreeting from './season/seasonGreeting';
+import Snowfall from './season/snowfall';
 
 export const socialLinks: {
   label: string;
@@ -33,8 +35,9 @@ export const socialLinks: {
 // copyright and credits underneath.
 export default function FooterContactInfo() {
   return (
-    <div className="bg-kcc-theme px-8 py-12 text-white lg:px-32 lg:py-16">
-      <div className="mx-auto w-full max-w-6xl">
+    <div className="relative overflow-hidden bg-kcc-theme px-8 py-12 text-white lg:px-32 lg:py-16">
+      <Snowfall on="dark" density={0.5} className="opacity-50" />
+      <div className="relative mx-auto w-full max-w-6xl">
         <div className="grid gap-10 xl:grid-cols-[minmax(0,1fr)_auto] xl:gap-16">
           <p className="text-2xl font-medium leading-[1.15] tracking-tight lg:text-[32px]">
             University of Toronto
@@ -93,6 +96,7 @@ export default function FooterContactInfo() {
         </div>
 
         <div className="mt-14 border-t border-white/20 pt-6 lg:mt-20">
+          <SeasonGreeting />
           <p className="text-sm text-white/80">
             © 2026 University of Toronto Korean Commerce Community. All rights
             reserved.
