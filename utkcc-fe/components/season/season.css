@@ -54,7 +54,7 @@
   display: block;
   width: 100%;
   height: auto;
-  transform-origin: 45% 85%;
+  transform-origin: 55% 85%;
   animation: season-fade 0.6s ease-out both;
 }
 
@@ -70,7 +70,7 @@
   inset: 0;
   pointer-events: none;
   background: radial-gradient(
-    30% 13% at 49% 12%,
+    15% 9% at 19% 20%,
     rgba(0, 8, 34, 0.75) 45%,
     rgba(0, 8, 34, 0) 100%
   );
@@ -100,18 +100,18 @@
 @keyframes season-hat-drop {
   0% {
     opacity: 0;
-    transform: translate3d(0, -60%, 0) rotate(-10deg);
+    transform: translate3d(0, -60%, 0) rotate(10deg);
     animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.6);
   }
 
   45% {
     opacity: 1;
-    transform: translate3d(0, 0, 0) rotate(3deg) scale(1.03, 0.94);
+    transform: translate3d(0, 0, 0) rotate(-4deg) scale(1.03, 0.94);
     animation-timing-function: ease-out;
   }
 
   68% {
-    transform: translate3d(0, -4%, 0) rotate(-2deg);
+    transform: translate3d(0, -4%, 0) rotate(2deg);
     animation-timing-function: ease-in-out;
   }
 

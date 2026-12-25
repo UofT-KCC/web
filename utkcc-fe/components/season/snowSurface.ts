@@ -290,12 +290,12 @@ export class SnowSurface {
         // It hangs a little over the front of the letter, unevenly.
         const hang = Math.min(deep * 0.3, 2.4 * SCALE) * (0.6 + roughBottom[x]);
         const lower = top[x] + 0.8 + Math.max(0, hang);
-        // Light comes from the upper left, as on the hat.
+        // Light comes from the upper right, as on the hat.
         const tilt =
           top[x + 5] >= 0 && top[x - 5] >= 0
             ? top[x + 5] - depth[x + 5] - (top[x - 5] - depth[x - 5])
             : 0;
-        const side = clamp(tilt * 0.014, -0.1, 0.16);
+        const side = clamp(-tilt * 0.014, -0.1, 0.16);
         // A dusting casts next to no shadow.
         const contact = this.contact * Math.min(1, deep / (3 * SCALE));
         const shadowEnd = lower + 2.2 * SCALE;
