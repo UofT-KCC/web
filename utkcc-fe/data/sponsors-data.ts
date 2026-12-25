@@ -35,6 +35,11 @@ export const sponsorData: {
   locationUrl: string;
   /** 티켓 뒷면에 크게 표시되는 혜택 (예: '10%'). 비워두면 '혜택 정보 준비 중'으로 표시됩니다. */
   discount?: string;
+  /**
+   * 전체 금액이 아니라 일부에만 할인될 때, 'OFF' 뒤에 붙는 말
+   * (예: 'Eligible Dishes' → '20% OFF Eligible Dishes').
+   */
+  discountScope?: string;
   /** 혜택 조건 (예: '현금 또는 카드 결제 시') */
   benefitNote?: string;
   /** 매장 주소 (지도 팝업과 티켓 뒷면에 표시) */
@@ -193,7 +198,8 @@ export const sponsorData: {
     locationUrl:
       'https://www.google.com/maps/search/?api=1&query=Haidilao+Hot+Pot+Toronto+Downtown+237+Yonge+St',
     discount: '20%',
-    benefitNote: '대상 메뉴 · 4개 지점 매일',
+    discountScope: 'Eligible Dishes',
+    benefitNote: '유효한 UTKCC × Haidilao 디지털 멤버십 카드 제시 시',
     address: '237 Yonge St.',
     lat: 43.6545889,
     lng: -79.3799613,
@@ -223,7 +229,7 @@ export const sponsorData: {
       },
       {
         label: '이용 방법',
-        text: '결제 전에 이름이 적힌 디지털 멤버십 카드를 보여주세요. 요청하면 이름이 같은 유효한 신분증도 함께 보여줘야 해요.',
+        text: '결제 전에 이름이 적힌 유효한 UTKCC × Haidilao 디지털 멤버십 카드를 반드시 보여주세요. 요청하면 이름이 같은 유효한 신분증도 함께 보여줘야 해요.',
       },
     ],
   },

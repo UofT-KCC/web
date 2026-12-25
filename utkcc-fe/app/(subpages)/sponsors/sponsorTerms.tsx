@@ -12,11 +12,13 @@ import type { SponsorTerm } from '@/data/sponsors-data';
 export default function SponsorTermsButton({
   name,
   discount,
+  discountScope,
   benefitNote,
   terms,
 }: {
   name: string;
   discount?: string;
+  discountScope?: string;
   benefitNote?: string;
   terms: SponsorTerm[];
 }) {
@@ -45,6 +47,7 @@ export default function SponsorTermsButton({
           <TermsSheet
             name={name}
             discount={discount}
+            discountScope={discountScope}
             benefitNote={benefitNote}
             terms={terms}
             onClose={close}
@@ -58,12 +61,14 @@ export default function SponsorTermsButton({
 function TermsSheet({
   name,
   discount,
+  discountScope,
   benefitNote,
   terms,
   onClose,
 }: {
   name: string;
   discount?: string;
+  discountScope?: string;
   benefitNote?: string;
   terms: SponsorTerm[];
   onClose: () => void;
@@ -115,7 +120,7 @@ function TermsSheet({
           </p>
           <h2
             id="sponsor-terms-title"
-            className="mt-1.5 flex items-baseline gap-2 leading-none"
+            className="mt-1.5 flex flex-wrap items-baseline gap-x-2 gap-y-1 leading-none"
           >
             {discount && (
               <span className="text-4xl font-bold tracking-tight">
@@ -125,6 +130,11 @@ function TermsSheet({
             <span className="text-sm font-bold tracking-[0.3em] text-white/70">
               {discount ? 'OFF' : '이용 조건'}
             </span>
+            {discount && discountScope && (
+              <span className="text-lg font-bold tracking-tight">
+                {discountScope}
+              </span>
+            )}
           </h2>
           {benefitNote && (
             <p className="mt-2.5 break-keep text-sm font-bold text-white/90">

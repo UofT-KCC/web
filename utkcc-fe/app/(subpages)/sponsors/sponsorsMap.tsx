@@ -107,13 +107,21 @@ function popupElement(sponsor: MappedSponsor) {
     'mt-2 flex items-center gap-2 rounded-lg bg-kcc-theme px-2.5 py-1.5 text-white sm:mt-3 sm:gap-2.5 sm:px-3 sm:py-2',
   );
   if (sponsor.discount) {
-    deal.append(
-      el(
-        'span',
-        'shrink-0 text-[15px] font-bold leading-none tracking-tight sm:text-lg',
-        `${sponsor.discount} OFF`,
-      ),
+    const headline = el(
+      'div',
+      'shrink-0 text-[15px] font-bold leading-none tracking-tight sm:text-lg sm:leading-none',
+      `${sponsor.discount} OFF`,
     );
+    if (sponsor.discountScope) {
+      headline.append(
+        el(
+          'div',
+          'mt-1 text-[10px] leading-none sm:text-[11px] sm:leading-none',
+          sponsor.discountScope,
+        ),
+      );
+    }
+    deal.append(headline);
     if (sponsor.benefitNote) {
       deal.append(
         el(

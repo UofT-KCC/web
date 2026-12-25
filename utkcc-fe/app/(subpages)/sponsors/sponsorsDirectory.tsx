@@ -122,6 +122,7 @@ function SponsorDetailCard({
     websiteUrl,
     locationUrl,
     discount,
+    discountScope,
     benefitNote,
     address,
     terms,
@@ -235,19 +236,36 @@ function SponsorDetailCard({
               {discount ? (
                 <>
                   <p className="shrink-0 leading-none">
-                    <span className="block text-5xl font-bold tracking-tight sm:text-6xl">
+                    {/* A scoped perk has more to say, so its number is a
+                        little smaller. */}
+                    <span
+                      className={`block text-5xl font-bold tracking-tight ${
+                        discountScope ? '' : 'sm:text-6xl'
+                      }`}
+                    >
                       {discount}
                     </span>
                     <span className="mt-1 block text-sm font-bold tracking-[0.3em] text-white/70">
                       OFF
                     </span>
+                    {discountScope && (
+                      <span className="mt-1.5 block text-[13px] font-bold tracking-tight sm:text-sm">
+                        {discountScope}
+                      </span>
+                    )}
                   </p>
                   <div className="min-w-0 border-l border-white/20 pl-5 sm:pl-6">
                     <p className="text-[11px] font-bold tracking-[0.16em] text-white/60">
                       {name.toUpperCase()}
                     </p>
                     {benefitNote && (
-                      <p className="mt-1 break-keep text-sm font-bold sm:text-[15px]">
+                      <p
+                        className={`mt-1 break-keep font-bold ${
+                          discountScope
+                            ? 'text-[13px] leading-snug'
+                            : 'text-sm sm:text-[15px]'
+                        }`}
+                      >
                         {benefitNote}
                       </p>
                     )}
@@ -270,6 +288,7 @@ function SponsorDetailCard({
                           <SponsorTermsButton
                             name={name}
                             discount={discount}
+                            discountScope={discountScope}
                             benefitNote={benefitNote}
                             terms={terms}
                           />
