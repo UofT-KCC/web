@@ -16,6 +16,19 @@
   mask-image: linear-gradient(180deg, #000 50%, transparent 86%);
 }
 
+/* Snow lying on text: snowCap.tsx sets its size. */
+.season-cap {
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
+}
+
+/* White text under white snow: the letters step back a shade so the snow on
+   them is the brightest thing. */
+.season-under-snow:has(> .season-cap) {
+  color: rgb(170, 192, 230);
+}
+
 /* A pale winter sky behind the homepage intro: white snow needs some colour
    behind it to show up. */
 .season-sky {
@@ -23,9 +36,10 @@
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgb(205, 221, 242) 0%,
-    rgb(224, 234, 248) 45%,
-    rgba(255, 255, 255, 0) 92%
+    rgb(195, 213, 238) 0%,
+    rgb(212, 225, 244) 45%,
+    rgb(226, 235, 249) 68%,
+    rgba(255, 255, 255, 0) 100%
   );
   animation: season-fade 1.8s ease-out both;
 }
@@ -46,8 +60,27 @@
 
 /* Homepage: once the logo has built itself, the hat drops on and settles. */
 .season-hat-drop img {
-  filter: drop-shadow(0 3px 4px rgba(5, 40, 100, 0.22));
   animation: season-hat-drop 1.1s 2.1s both;
+}
+
+/* The hat's shadow, masked to the logo's own shape so none of it lands on the
+   sky behind. */
+.season-hat-shadow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    30% 13% at 49% 12%,
+    rgba(0, 8, 34, 0.75) 45%,
+    rgba(0, 8, 34, 0) 100%
+  );
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  animation: season-fade 0.5s ease-out 2.35s both;
 }
 
 .season-fade {
@@ -93,7 +126,8 @@
   .season-snow,
   .season-fade,
   .season-hat img,
-  .season-hat-drop img {
+  .season-hat-drop img,
+  .season-hat-shadow {
     animation: none;
   }
 }

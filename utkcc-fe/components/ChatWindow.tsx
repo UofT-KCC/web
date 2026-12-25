@@ -710,7 +710,7 @@ function KacyAvatar({ size = 'sm' }: { size?: 'sm' | 'lg' }) {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={kacyLogo.src} alt="" className={logo} />
       {size === 'lg' && (
-        <SantaHat className="left-[22%] top-[-24%] w-[62%] rotate-[-8deg]" />
+        <SantaHat className="left-[22%] top-[-24%] w-[60%] rotate-[-9deg]" />
       )}
     </span>
   );

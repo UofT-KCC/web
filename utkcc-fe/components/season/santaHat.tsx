@@ -1,6 +1,7 @@
 'use client';
 
-import santaHat from '@/public/assets/images/season/santa-hat.svg';
+import santaHat from '@/public/assets/images/season/santa-hat.webp';
+import santaHatSmall from '@/public/assets/images/season/santa-hat-small.webp';
 import { useChristmas } from '@/lib/season';
 import './season.css';
 
@@ -10,22 +11,35 @@ import './season.css';
  */
 export default function SantaHat({
   className,
-  drop = false,
+  shadowOn,
 }: {
   className: string;
-  // Drops on after the homepage logo has finished building.
-  drop?: boolean;
+  // Homepage: the logo's image files. The hat then drops on once the logo has
+  // built itself, and casts a shadow that falls on the logo only.
+  shadowOn?: string[];
 }) {
   const christmas = useChristmas();
   if (!christmas) return null;
 
+  const hat = shadowOn ? santaHat : santaHatSmall;
+  const mask = shadowOn?.map(src => `url("${src}")`).join(', ');
+
   return (
-    <span
-      aria-hidden="true"
-      className={`season-hat ${drop ? 'season-hat-drop' : ''} ${className}`}
-    >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={santaHat.src} alt="" width={120} height={92} />
-    </span>
+    <>
+      {mask && (
+        <span
+          aria-hidden="true"
+          className="season-hat-shadow"
+          style={{ maskImage: mask, WebkitMaskImage: mask }}
+        />
+      )}
+      <span
+        aria-hidden="true"
+        className={`season-hat ${shadowOn ? 'season-hat-drop' : ''} ${className}`}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={hat.src} alt="" width={hat.width} height={hat.height} />
+      </span>
+    </>
   );
 }

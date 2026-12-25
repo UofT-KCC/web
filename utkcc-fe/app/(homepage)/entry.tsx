@@ -6,6 +6,7 @@ import logoInner from '@/public/assets/images/intro/logo-inner.png';
 import logoOuter from '@/public/assets/images/intro/logo-outer.png';
 import SantaHat from '@/components/season/santaHat';
 import SeasonSky from '@/components/season/seasonSky';
+import SnowCap from '@/components/season/snowCap';
 import Snowfall from '@/components/season/snowfall';
 import './entry.css';
 
@@ -69,8 +70,8 @@ export default function Entry() {
             className="intro-logo-inner object-contain"
           />
           <SantaHat
-            drop
-            className="left-[24%] top-[-17%] w-[42%] rotate-[-8deg]"
+            shadowOn={[logoBody.src, logoOuter.src, logoInner.src]}
+            className="left-[28%] top-[-18.4%] w-[46%] rotate-[-9deg]"
           />
         </div>
 
@@ -82,6 +83,7 @@ export default function Entry() {
           style={{ animationDelay: '1.6s' }}
         >
           UTKCC
+          <SnowCap />
         </h1>
 
         <p
