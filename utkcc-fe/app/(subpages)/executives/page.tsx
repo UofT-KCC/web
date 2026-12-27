@@ -5,7 +5,11 @@ import {
   getExecutives,
   type ExecInfo,
 } from './executiveCards';
-import { deptDescriptions, deptList } from '@/data/executives-data';
+import {
+  deptDescriptions,
+  deptList,
+  shortLabels,
+} from '@/data/executives-data';
 import { KCC_TH_NOW } from '@/data/change-annually-data';
 
 export const metadata: Metadata = {
@@ -24,10 +28,10 @@ export default function Executives() {
   }));
 
   return (
-    <div className="w-full px-1 lg:px-0">
+    <div className="w-full px-1 md:px-2 lg:px-0">
       <header id="executives" className="text-center">
         <p className="text-xl font-bold text-kcc-theme">Executives</p>
-        <h1 className="mt-3 text-3xl font-bold leading-tight tracking-tight text-black sm:text-4xl lg:mt-4 lg:text-6xl">
+        <h1 className="mt-3 text-3xl font-bold leading-tight tracking-tight text-black sm:text-4xl md:text-5xl lg:mt-4 lg:text-6xl">
           UTKCC {KCC_TH_NOW}기 <span className="text-kcc-theme">임원진</span>
         </h1>
       </header>
@@ -79,7 +83,7 @@ export default function Executives() {
                     {getDeptExecCells(row, 'badge').map(cell => (
                       <div
                         key={cell.key}
-                        className="w-full max-w-[360px] sm:w-[360px]"
+                        className="w-full max-w-[360px] sm:w-[320px] lg:w-[360px]"
                       >
                         {cell}
                       </div>
@@ -134,13 +138,3 @@ function deptAnchor(dept: string) {
 function deptLabel(dept: string) {
   return dept === 'social' ? 'socials' : dept;
 }
-
-// Shorter names for the department bar, so all of them fit on one line on a
-// laptop. Section headings keep the full name.
-const shortLabels: { [dept: string]: string } = {
-  'corporate relations': 'CR',
-  'information technology': 'IT',
-  'marketing - poster': 'Poster',
-  'marketing - video': 'Video',
-};
-

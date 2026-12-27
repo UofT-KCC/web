@@ -19,7 +19,7 @@ export default function ExecutiveDeptDescription({
     descriptions[selectedCategory] ?? descriptions[defaultLabel];
 
   return (
-    <div className="text-sm leading-relaxed text-kcc-gray lg:text-base lg:leading-relaxed">
+    <div className="text-sm leading-relaxed text-kcc-gray md:text-base md:leading-relaxed">
       {description.paragraphs.map((paragraph) => (
         <p key={paragraph} className="mb-3 last:mb-0">
           {paragraph}

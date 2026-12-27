@@ -251,7 +251,7 @@ function ContactRow({
         <button
           type="button"
           onClick={copy}
-          className="inline-flex min-w-[5.5rem] items-center justify-center rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 transition hover:border-kcc-theme/40 hover:text-kcc-theme focus:outline-none focus-visible:ring-4 focus-visible:ring-kcc-theme/20"
+          className="inline-flex min-w-[5.5rem] items-center justify-center whitespace-nowrap rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 transition hover:border-kcc-theme/40 hover:text-kcc-theme focus:outline-none focus-visible:ring-4 focus-visible:ring-kcc-theme/20"
         >
           <span aria-live="polite">
             {copied === 'ok'
@@ -263,7 +263,7 @@ function ContactRow({
         </button>
         <a
           href={`mailto:${contact.email}?subject=${encodeURIComponent(subject)}`}
-          className="inline-flex items-center justify-center gap-1 rounded-full bg-kcc-theme px-4 py-2 text-xs font-semibold text-white transition hover:bg-kcc-theme-darker focus:outline-none focus-visible:ring-4 focus-visible:ring-kcc-theme/25"
+          className="inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-full bg-kcc-theme px-4 py-2 text-xs font-semibold text-white transition hover:bg-kcc-theme-darker focus:outline-none focus-visible:ring-4 focus-visible:ring-kcc-theme/25"
         >
           메일 보내기
           <svg

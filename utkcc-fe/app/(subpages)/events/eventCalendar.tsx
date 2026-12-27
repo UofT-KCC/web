@@ -156,7 +156,7 @@ export default function EventCalendar() {
           <h1 id="calendar-heading">배우고, 만나고,<br /><span>함께하는 이번 달</span></h1>
         </div>
         <div className={styles.heroImage}>
-          <EventsGallery heightClassName="min-h-[380px] flex-1 lg:h-[480px] lg:flex-none" />
+          <EventsGallery heightClassName="min-h-[380px] flex-1 lg:landscape:h-[480px] lg:landscape:flex-none" />
         </div>
         <a
           href="#event-calendar"
