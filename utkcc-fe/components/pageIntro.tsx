@@ -15,7 +15,7 @@ export default function PageIntro({
 }) {
   return (
     <article
-      className={`relative h-auto w-full grid-flow-col-dense grid-rows-3-auto-rows items-end gap-x-[5vw] px-5 sm:px-6 lg:grid lg:grid-cols-right-tilt-twin-columns lg:px-0 lg:pt-0 ${className}`}
+      className={`relative h-auto w-full grid-flow-col-dense grid-rows-3-auto-rows items-end gap-x-[5vw] px-5 sm:px-6 md:px-2 lg:grid lg:grid-cols-right-tilt-twin-columns lg:px-0 lg:pt-0 ${className}`}
     >
       <div id={pageName} className="absolute -top-32"></div>
       {/* section intro title */}

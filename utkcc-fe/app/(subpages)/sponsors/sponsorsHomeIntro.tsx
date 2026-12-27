@@ -12,13 +12,13 @@ export default function SponsorsHomeIntro() {
     <PageIntro
       pageName="sponsors"
       pageSlogan={
-        <div className="text-3xl font-bold leading-[1.05] tracking-tight text-black lg:text-6xl">
+        <div className="break-keep text-3xl font-bold leading-[1.05] tracking-tight text-black md:text-5xl lg:text-intro">
           <span className="block lg:inline">UTKCC와 함께하는</span>{' '}
           <span className="mt-1 inline-block text-kcc-theme lg:mt-0">파트너십</span>
         </div>
       }
       pageExp={
-        <div className="max-w-2xl space-y-4 text-sm leading-relaxed text-kcc-gray lg:text-base lg:leading-relaxed">
+        <div className="max-w-2xl space-y-4 text-sm leading-relaxed text-kcc-gray md:text-base md:leading-relaxed">
           <p>
             UTKCC는 토론토에 위치한 다양한 한인 식당 및 로컬 비즈니스와 제휴를 맺고,
             멤버십 소지자분들께 할인, 경품 등의 혜택을 제공하고 있습니다.
@@ -30,7 +30,7 @@ export default function SponsorsHomeIntro() {
           <p>파트너 카드는 직접 가로로 넘겨볼 수 있고, 멈추면 자동으로 다시 움직입니다.</p>
           <Link
             href="/sponsors"
-            className="group mx-auto mt-5 flex w-fit items-center gap-1.5 rounded-full bg-gray-200 px-5 py-2 text-xs font-bold text-black shadow-sm ring-1 ring-black/5 transition-all duration-300 ease-out hover:bg-white hover:text-kcc-theme hover:shadow-[0_12px_30px_rgba(0,0,0,0.12)] hover:ring-kcc-theme/20 focus:outline-none focus-visible:ring-4 focus-visible:ring-kcc-theme/30 active:scale-[0.98] lg:mx-0 lg:gap-2 lg:px-7 lg:py-2.5 lg:text-sm"
+            className="group mx-auto mt-5 flex w-fit items-center gap-1.5 rounded-full bg-gray-200 px-5 py-2 text-xs font-bold text-black shadow-sm ring-1 ring-black/5 transition-all duration-300 ease-out hover:bg-white hover:text-kcc-theme hover:shadow-[0_12px_30px_rgba(0,0,0,0.12)] hover:ring-kcc-theme/20 focus:outline-none focus-visible:ring-4 focus-visible:ring-kcc-theme/30 active:scale-[0.98] md:mx-0 lg:gap-2 lg:px-7 lg:py-2.5 lg:text-sm"
           >
             <span>View All Partners</span>
             <span className="text-sm leading-none transition-transform duration-300 ease-out group-hover:translate-x-0.5 lg:text-base">

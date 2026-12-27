@@ -35,13 +35,13 @@ const steps = [
 
 export default function Sponsors() {
   return (
-    <div className="w-full px-1 lg:px-0">
+    <div className="w-full px-1 md:px-2 lg:px-0">
       <header className="grid items-end gap-8 xl:grid-cols-[auto_minmax(0,1fr)] xl:gap-16">
         <div>
           <p className="text-lg font-bold capitalize text-kcc-theme lg:text-xl">
             Sponsors
           </p>
-          <h1 className="mt-4 text-[34px] font-bold leading-[1.1] tracking-tight text-black lg:text-6xl lg:leading-[1.05]">
+          <h1 className="mt-4 text-[34px] font-bold leading-[1.1] tracking-tight text-black md:text-5xl lg:text-6xl lg:leading-[1.05]">
             UTKCC와 함께하는
             <br />
             <span className="text-kcc-theme">파트너십</span>

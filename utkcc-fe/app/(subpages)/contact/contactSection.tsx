@@ -11,12 +11,12 @@ export default function ContactSection() {
   const active = topics.find(t => t.id === activeId) ?? topics[0];
 
   return (
-    <main className="mx-auto w-full max-w-6xl px-5 pb-24 pt-10 sm:px-6 lg:px-10 lg:pb-32 lg:pt-20">
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:gap-y-0">
+    <main className="mx-auto w-full max-w-6xl px-5 pb-24 pt-10 sm:px-6 md:px-2 lg:px-0 xl:px-10 lg:pb-32 lg:pt-20">
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-12 lg:gap-y-0 xl:gap-x-16">
         {/* intro */}
         <header className="text-left lg:col-start-1 lg:row-start-1 lg:pt-4">
           <p className="text-xl font-bold capitalize text-kcc-theme">Contact</p>
-          <h1 className="mt-5 break-keep text-[2.5rem] font-bold leading-[1.08] tracking-tight text-black lg:text-6xl">
+          <h1 className="mt-5 break-keep text-[2.5rem] font-bold leading-[1.08] tracking-tight text-black md:text-5xl lg:text-intro xl:text-6xl">
             궁금한 건
             <span className="block whitespace-nowrap">
               <span

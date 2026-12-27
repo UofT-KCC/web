@@ -52,7 +52,7 @@ async function ExecutiveCell({
     return (
       <article className="group relative flex h-[210px] overflow-hidden rounded-2xl border border-gray-200/80 bg-white text-left shadow-[0_10px_26px_-12px_rgba(5,60,140,0.22)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_32px_-14px_rgba(5,60,140,0.3)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
         {/* Just the person: name, role and program, centred in the card. */}
-        <div className="flex min-w-0 flex-1 flex-col justify-center px-6 pb-3">
+        <div className="flex min-w-0 flex-1 flex-col justify-center px-6 pb-3 sm:max-lg:px-5">
           <div>
             <div className="text-[26px] font-bold leading-tight tracking-[0.12em] text-slate-950">
               {name}
@@ -60,7 +60,7 @@ async function ExecutiveCell({
             <div className="mt-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-kcc-theme">
               {formatPosition(position)}
             </div>
-            <div className="mt-4 line-clamp-2 text-xs capitalize leading-relaxed text-slate-500">
+            <div className="mt-4 line-clamp-3 text-xs capitalize leading-relaxed text-slate-500">
               {program}
             </div>
             {intro !== undefined && intro.length !== 0 && (
@@ -72,7 +72,7 @@ async function ExecutiveCell({
             )}
           </div>
         </div>
-        <div className="relative w-[150px] shrink-0 overflow-hidden bg-gray-100">
+        <div className="relative w-[150px] shrink-0 sm:max-lg:w-[130px] overflow-hidden bg-gray-100">
           {imageSrc ? (
             <Image
               alt={`${name} executive headshot`}

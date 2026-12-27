@@ -22,7 +22,7 @@ export default function ResourcesSection({
       pageName="resources"
       childrenAlign="start"
       pageSlogan={
-        <div className="text-3xl font-bold leading-[1.08] tracking-tight text-black lg:text-6xl">
+        <div className="break-keep text-3xl font-bold leading-[1.08] tracking-tight text-black md:text-5xl lg:text-intro">
           선배들의 경험이
           <span className="block whitespace-nowrap">
             담긴{' '}
@@ -36,7 +36,7 @@ export default function ResourcesSection({
         </div>
       }
       pageExp={
-        <div className="max-w-2xl space-y-4 text-sm leading-relaxed text-kcc-gray lg:text-base lg:leading-relaxed">
+        <div className="max-w-2xl space-y-4 text-sm leading-relaxed text-kcc-gray md:text-base md:leading-relaxed">
           <p>
             어떤 수업을 들어야 할지 고민된다면 코스맵에서, 시험 대비 핵심 정리가
             필요하다면 족보에서 답을 찾아보세요.

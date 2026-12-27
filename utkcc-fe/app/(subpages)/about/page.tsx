@@ -68,7 +68,7 @@ const pillars = [
 
 export default function About() {
   return (
-    <div className="w-full px-1 lg:px-0">
+    <div className="w-full px-1 md:px-2 lg:px-0">
       <header>
         <AboutHero />
       </header>
@@ -77,12 +77,12 @@ export default function About() {
         {facts.map(({ value, label }) => (
           <div
             key={label}
-            className="flex flex-col-reverse items-center px-2 py-5 text-center sm:items-start sm:px-6 sm:py-7 sm:text-left lg:px-10 lg:py-12"
+            className="flex flex-col-reverse items-center px-2 py-5 text-center sm:items-start sm:px-6 sm:py-7 sm:text-left lg:px-8 lg:py-12 xl:px-10"
           >
             <dt className="mt-1.5 break-keep text-[11px] font-bold leading-tight text-slate-400 sm:mt-2 sm:text-sm lg:mt-3 lg:text-base">
               {label}
             </dt>
-            <dd className="whitespace-nowrap text-[30px] font-bold leading-none tracking-tight text-kcc-theme sm:text-5xl lg:text-7xl">
+            <dd className="whitespace-nowrap text-[30px] font-bold leading-none tracking-tight text-kcc-theme sm:text-5xl lg:text-6xl xl:text-7xl">
               {value}
             </dd>
           </div>
@@ -136,7 +136,7 @@ export default function About() {
               {/* On desktop the opening quote hangs into the margin so the
                   words stay aligned with the heading and the hairlines; phones
                   have no margin to spare, so there it sits inline. */}
-              <blockquote className="relative text-[32px] font-bold leading-[1.08] tracking-tight text-slate-950 lg:text-6xl">
+              <blockquote className="relative text-[32px] font-bold leading-[1.08] tracking-tight text-slate-950 md:text-[2.75rem] xl:text-6xl">
                 <span
                   aria-hidden="true"
                   className="mr-1 text-[rgba(5,60,140,0.25)] lg:absolute lg:right-full lg:top-0 lg:mr-0 lg:pr-2"
