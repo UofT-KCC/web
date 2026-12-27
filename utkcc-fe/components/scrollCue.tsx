@@ -14,11 +14,23 @@ export default function ScrollCue({
   const [atTop, setAtTop] = useState(true);
 
   useEffect(() => {
-    const update = () => setAtTop(window.scrollY < 40);
+    const update = () => {
+      // On tall screens (a tablet held upright) the next section already
+      // shows, and the cue would sit on top of it.
+      const target = document.getElementById(targetId);
+      const targetTop = target
+        ? target.getBoundingClientRect().top + window.scrollY
+        : Infinity;
+      setAtTop(window.scrollY < 40 && targetTop > window.innerHeight - 72);
+    };
     update();
     window.addEventListener('scroll', update, { passive: true });
-    return () => window.removeEventListener('scroll', update);
-  }, []);
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, [targetId]);
 
   return (
     <a
@@ -31,7 +43,7 @@ export default function ScrollCue({
           .getElementById(targetId)
           ?.scrollIntoView({ behavior: 'smooth' });
       }}
-      className={`fixed bottom-4 left-1/2 z-40 inline-flex -translate-x-1/2 flex-col items-center gap-0.5 text-xs font-bold text-slate-400 transition-[opacity,color] duration-500 hover:text-kcc-theme ${
+      className={`fixed bottom-4 left-1/2 z-40 inline-flex -translate-x-1/2 flex-col items-center gap-0.5 text-xs md:max-lg:hidden font-bold text-slate-400 transition-[opacity,color] duration-500 hover:text-kcc-theme ${
         atTop ? 'opacity-100' : 'pointer-events-none opacity-0'
       }`}
     >

@@ -1,7 +1,11 @@
 import PageIntro from '@/components/pageIntro';
 import MenuBar from '@/components/menubar';
 import { getDeptExecCells, getExecutives } from './executiveCards';
-import { deptDescriptions, deptList } from '@/data/executives-data';
+import {
+  deptDescriptions,
+  deptList,
+  shortLabels,
+} from '@/data/executives-data';
 import { KCC_TH_NOW } from '@/data/change-annually-data';
 import { MenuSelectionProvider } from '@/components/menuSelectionContext';
 import ExecutiveDeptDescription from './executiveDeptDescription';
@@ -22,7 +26,7 @@ export default function ExecutivesHomeIntro() {
         pageName="executives"
         pageSlogan={
           <div>
-            <div className="text-2xl font-bold leading-tight text-black lg:text-6xl">
+            <div className="break-keep text-2xl font-bold leading-tight text-black md:text-5xl lg:text-intro">
               UTKCC {KCC_TH_NOW}기{' '}
               <span className="text-kcc-theme">임원진</span>
             </div>
@@ -39,6 +43,7 @@ export default function ExecutivesHomeIntro() {
           defaultLabel={deptList[0]}
           columnNumber={2}
           data={deptContent}
+          labels={shortLabels}
         />
       </PageIntro>
     </MenuSelectionProvider>

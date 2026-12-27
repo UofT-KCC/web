@@ -35,7 +35,7 @@ export default function StudyPackageDetails({
     <section
       id="study-package-details"
       aria-labelledby="study-package-details-heading"
-      className="mx-auto w-full max-w-[1040px] scroll-mt-28 px-5 sm:px-6 lg:px-0"
+      className="mx-auto w-full max-w-[1040px] scroll-mt-28 px-5 sm:px-6 md:px-2 lg:px-0"
     >
       <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:gap-16">
         <div>

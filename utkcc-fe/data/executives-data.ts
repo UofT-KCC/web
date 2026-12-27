@@ -533,3 +533,12 @@ export const execData: {
     intro: [],
   },
 ];
+
+// Shorter names for the department tabs, so all of them fit on one line on a
+// laptop or tablet. Section headings keep the full name.
+export const shortLabels: { [dept: string]: string } = {
+  'corporate relations': 'CR',
+  'information technology': 'IT',
+  'marketing - poster': 'Poster',
+  'marketing - video': 'Video',
+};

@@ -84,7 +84,7 @@ function PostHeader({ className }: { className: string }) {
       <span className="text-[13px] font-semibold text-slate-900 group-hover:text-slate-600">
         utkccmedia
       </span>
-      <span className="ml-auto text-[13px] font-semibold text-[#0095f6]">
+      <span className="ml-auto shrink-0 text-[13px] font-semibold text-[#0095f6]">
         팔로우
       </span>
     </Link>
@@ -124,7 +124,7 @@ export default function Newsletter() {
     <PageIntro
       pageName="newsletter"
       pageSlogan={
-        <div className="text-3xl font-bold leading-[1.08] tracking-tight text-black lg:text-6xl">
+        <div className="break-keep text-3xl font-bold leading-[1.08] tracking-tight text-black md:text-5xl lg:text-intro">
           우리의 새 소식을
           <span className="block whitespace-nowrap text-kcc-theme">
             피드에서 만나요
@@ -132,7 +132,7 @@ export default function Newsletter() {
         </div>
       }
       pageExp={
-        <div className="max-w-2xl space-y-4 text-sm leading-relaxed text-kcc-gray lg:text-base lg:leading-relaxed">
+        <div className="max-w-2xl space-y-4 text-sm leading-relaxed text-kcc-gray md:text-base md:leading-relaxed">
           <p>
             캐나다 증시부터 환율까지. 우리 생활과 맞닿은 이번 주 경제 소식을
             KCC만의 시선으로 쉽고 재미있게 정리해 드려요.
@@ -144,7 +144,7 @@ export default function Newsletter() {
             </strong>
             에 업로드됩니다. 가볍게 넘겨보고, 필요한 정보는 저장해두세요.
           </p>
-          <div className="flex flex-wrap justify-center gap-2 pt-2 lg:justify-start">
+          <div className="flex flex-wrap justify-center gap-2 pt-2 md:justify-start">
             <Link
               href={instagramLink}
               target="_blank"

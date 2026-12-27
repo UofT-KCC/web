@@ -66,7 +66,7 @@ const columnClassNames = [
 ];
 
 export default function EventsGallery({
-  heightClassName = 'h-[440px] sm:h-[520px] lg:h-[min(64vh,600px)]',
+  heightClassName = 'h-[440px] sm:h-[520px] lg:h-[min(64vh,520px)] xl:h-[min(64vh,600px)]',
 }: {
   heightClassName?: string;
 }) {

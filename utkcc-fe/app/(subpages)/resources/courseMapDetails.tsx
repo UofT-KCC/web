@@ -49,7 +49,7 @@ export default function CourseMapDetails({
     <section
       id="course-map-details"
       aria-labelledby="course-map-details-heading"
-      className="mx-auto scroll-mt-28 w-full max-w-[1040px] px-5 sm:px-6 lg:px-0"
+      className="mx-auto scroll-mt-28 w-full max-w-[1040px] px-5 sm:px-6 md:px-2 lg:px-0"
     >
       <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)] lg:gap-16">
         <figure className="mx-auto w-full max-w-[440px]">

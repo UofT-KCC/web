@@ -14,17 +14,25 @@
 @media (prefers-reduced-motion: reduce) { .scrollCue ion-icon { animation: none; } }
 .heroText { min-width: 0; }
 .eyebrow { font-size: 18px; font-weight: 700; text-transform: capitalize; color: var(--main-theme-color); margin-bottom: 10px; }
-.hero h1 { font-size: 34px; line-height: 1.25; font-weight: 700; letter-spacing: -0.02em; color: #0f172a; }
+.hero h1 { word-break: keep-all; font-size: 34px; line-height: 1.25; font-weight: 700; letter-spacing: -0.02em; color: #0f172a; }
 .hero h1 > span { color: var(--main-theme-color); }
 .heroImage { position: relative; min-width: 0; flex: 1; display: flex; flex-direction: column; margin-inline: -8px; }
 
 .sectionBreak { margin-top: 44px; padding-top: 32px; border-top: 1px solid #e2e8f0; scroll-margin-top: 96px; }
 
 @media (min-width: 1024px) {
-  .hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 48px; align-items: center; align-content: center; min-height: calc(100svh - 128px); padding-bottom: 72px; }
   .eyebrow { font-size: 20px; }
-  .heroImage { flex: none; display: block; margin-inline: 0; }
-  .hero h1 { font-size: 60px; }
+  .heroImage { margin-inline: 0; }
+  .hero h1 { font-size: clamp(3rem, 4.7vw, 3.75rem); }
+}
+/* Beside each other in landscape; a large tablet held upright keeps the photo
+   wall under the heading. The cap keeps the wall shorter than its loop. */
+@media (min-width: 1024px) and (orientation: portrait) {
+  .heroImage { max-height: 1000px; }
+}
+@media (min-width: 1024px) and (orientation: landscape) {
+  .hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 48px; align-items: center; align-content: center; min-height: calc(100svh - 128px); padding-bottom: 72px; }
+  .heroImage { flex: none; display: block; }
 }
 
 .utilityBar { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 16px; }
@@ -129,11 +137,24 @@
 
 .srOnly { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
-@media (max-width: 1199px) {
-  .workspace { grid-template-columns: minmax(0, 1fr) 240px; gap: 20px; }
-  .agenda { padding-left: 18px; }
+@media (min-width: 744px) and (max-width: 1023px) {
+  .page { padding-inline: 8px; }
+  .hero h1 { font-size: 48px; line-height: 1.2; }
+  .heroImage { margin-inline: 0; }
+  /* The colour already shows the category; the name needs the room. */
+  .spanBar ion-icon, .eventChip ion-icon { display: none; }
+  .spanBar, .eventChip { padding-inline: 4px; }
 }
-@media (max-width: 767px) {
+/* Tablets: the calendar gets the full width, so event names fit in their
+   days, and the selected day sits underneath with its date on the left. */
+@media (max-width: 1199px) {
+  .workspace { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .agenda { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 28px; border-left: 0; border-top: 1px solid #e2e8f0; padding: 28px 0 0; }
+  .agendaHeading { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
+  .agendaEvent { max-width: 420px; }
+  .empty { padding: 20px 16px; }
+}
+@media (max-width: 743px) {
   .sectionBreak { margin-top: 32px; padding-top: 24px; }
   .monthBanner { padding: 14px 10px; gap: 6px; }
   .monthBanner h2 { font-size: 15px; letter-spacing: 0.03em; }
@@ -155,7 +176,10 @@
   .mobileDots { display: flex; justify-content: center; gap: 3px; height: 5px; }
   .mobileDots i { width: 4px; height: 4px; }
   .cellEvents, .cellBars { display: none; }
-  .agenda { border-left: 0; border-top: 1px solid #e2e8f0; padding: 22px 0 0; margin-top: 22px; }
+  .agenda { display: block; padding: 22px 0 0; margin-top: 22px; }
+  .agendaHeading { margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px solid #e2e8f0; }
+  .agendaEvent { max-width: none; }
+  .empty { padding: 48px 16px; }
   .agendaHeading > span { position: absolute; right: 0; bottom: 20px; }
   .agendaEvent { gap: 10px; padding: 14px; }
   .agendaImage { max-height: 200px; }

@@ -103,7 +103,7 @@ export default function DeptNav({
               href={`#${id}`}
               onClick={event => handleClick(event, id)}
               aria-current={id === activeId ? 'true' : undefined}
-              className={`whitespace-nowrap rounded-full px-3.5 py-2 capitalize transition-colors duration-200 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-[rgba(5,60,140,0.3)] ${
+              className={`whitespace-nowrap rounded-full px-3.5 py-2 capitalize md:max-lg:px-3 transition-colors duration-200 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-[rgba(5,60,140,0.3)] ${
                 id === activeId
                   ? 'bg-kcc-theme text-white shadow-sm'
                   : 'text-slate-500 hover:bg-slate-100 hover:text-kcc-theme'

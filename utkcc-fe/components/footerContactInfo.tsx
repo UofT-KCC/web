@@ -36,7 +36,7 @@ export const socialLinks: {
 // copyright and credits underneath.
 export default function FooterContactInfo() {
   return (
-    <div className="relative overflow-hidden bg-kcc-theme px-8 py-12 text-white lg:px-32 lg:py-16">
+    <div className="relative overflow-hidden bg-kcc-theme px-8 py-12 text-white md:px-10 lg:px-14 lg:py-16 xl:px-32">
       <Snowfall on="dark" density={0.7} className="opacity-80" />
       <div className="relative mx-auto w-full max-w-6xl">
         <div className="grid gap-10 xl:grid-cols-[minmax(0,1fr)_auto] xl:gap-16">

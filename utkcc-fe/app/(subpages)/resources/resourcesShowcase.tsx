@@ -92,7 +92,7 @@ function ViewToggleButton({
 
 function CourseMapPanel() {
   return (
-    <div className="grid items-start gap-10 sm:grid-cols-[minmax(315px,1.08fr)_minmax(285px,.92fr)] sm:gap-12 lg:gap-16">
+    <div className="grid items-start gap-10 sm:grid-cols-[minmax(0,1.08fr)_minmax(0,.92fr)] sm:gap-12 lg:gap-10 2xl:gap-16">
       <div className="relative pb-16 pt-6 sm:min-h-[500px] sm:py-0">
         <div className="absolute left-1/2 top-1/2 h-[88%] w-[88%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-kcc-theme/[0.055] blur-3xl" />
         <div className="relative mx-auto aspect-[0.79] w-[94%] max-w-[390px] sm:absolute sm:left-1/2 sm:top-1/2 sm:mx-0 sm:-translate-x-1/2 sm:-translate-y-1/2">
@@ -137,7 +137,7 @@ function CourseMapPanel() {
             <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-slate-400">
               UTKCC
             </p>
-            <h2 className="mt-1 text-4xl font-bold leading-[0.88] tracking-[-0.055em] text-kcc-theme sm:text-5xl">
+            <h2 className="mt-1 text-4xl font-bold leading-[0.88] tracking-[-0.055em] text-kcc-theme sm:text-5xl lg:text-4xl lg:leading-[0.88] min-[1360px]:text-5xl min-[1360px]:leading-[0.88]">
               Course
               <br />
               Map
@@ -147,7 +147,7 @@ function CourseMapPanel() {
             <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-slate-400">
               Price
             </p>
-            <p className="mt-1 text-4xl font-bold leading-[0.88] tracking-[-0.055em] text-kcc-theme sm:text-5xl">
+            <p className="mt-1 text-4xl font-bold leading-[0.88] tracking-[-0.055em] text-kcc-theme sm:text-5xl lg:text-4xl lg:leading-[0.88] min-[1360px]:text-5xl min-[1360px]:leading-[0.88]">
               $5
             </p>
           </div>
