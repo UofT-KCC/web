@@ -13,16 +13,21 @@ const instagramLink = 'https://www.instagram.com/utkccmedia/';
 
 // Update this object each week when a new issue goes up.
 const latestIssue = {
-  title: '이번 주 경제 이슈, 무슨 일이?',
-  cover: '/assets/images/newsletter/november-week-4-cover.jpg',
-  slideCount: 11,
+  emoji: '📚',
+  title: 'UTKCC NEWSLETTER | FINAL SEASON',
+  cover: '/assets/images/newsletter/final-season-cover.jpg',
+  coverAlt: '우리 함께 살아남아요... 시험기간 아이템 추천',
+  slideCount: 6,
+  // One entry per paragraph; '\n' starts a new line inside it.
   caption: [
-    '이번 주 캐나다 경제에는 어떤 변화가 있었을까요? 🇨🇦',
-    '📈 미국 증시를 앞서던 캐나다 주식시장, 최근 상승세가 흔들리고 있습니다. 원자재 가격 하락이 새로운 변수로 떠올랐습니다.',
-    '💵 한편 캐나다 달러는 미국 달러 대비 19개월 만에 최저 수준을 기록했습니다.',
-    '이번 주 UTKCC 경제뉴스에서 확인해 보세요! 💙',
+    '우리 함께 살아남아요... 🥹',
+    '끝나지 않는 시험과 쌓여가는 공부량에 지쳐가는 요즘, 다들 잘 버티고 계신가요?',
+    '이번 뉴스레터에서는 조금이라도 수월한 시험기간을 보내실 수 있도록 KCC 임원들의 시험기간 필수템을 모아봤습니다! 💙',
+    '🗓️ 효율적인 공부를 위한 어플 추천\n🎒 KCC 임원들의 What’s in my bag?\n⚡ 지친 순간을 위한 에너지 드링크 리뷰\n💗 Video Manager Jenny Ju 소개',
+    '얼마 남지 않은 이번 학기, 모두 조금만 더 힘내요! 공부도 중요하지만 충분한 수면과 건강 챙기는 것도 잊지 마세요.',
+    '모든 UofT 학생들의 성공적인 파이널을 UTKCC가 응원합니다! 🍀',
   ],
-  hashtags: ['#UTKCC', '#UTKCCMedia', '#경제뉴스', '#이번주경제이슈'],
+  hashtags: ['#기말고사', '#종강', '#유학생', '#해외대학', '#토론토'],
 };
 
 function InstagramIcon({ className = 'h-4 w-4' }: { className?: string }) {
@@ -163,11 +168,11 @@ export default function Newsletter() {
             target="_blank"
             rel="noopener noreferrer"
             className="group relative block aspect-[4/5] overflow-hidden focus:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-[#8acaf2]"
-            aria-label={`${latestIssue.title} — 인스타그램에서 보기`}
+            aria-label={`${latestIssue.coverAlt} — 인스타그램에서 보기`}
           >
             <Image
               src={latestIssue.cover}
-              alt={`UTKCC 뉴스레터 표지: ${latestIssue.title}`}
+              alt={`UTKCC 뉴스레터 표지: ${latestIssue.coverAlt}`}
               fill
               sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw"
               className="object-cover transition duration-700 group-hover:scale-[1.02]"
@@ -187,31 +192,35 @@ export default function Newsletter() {
             </span>
           </Link>
 
-          {/* post side */}
-          <div className="flex min-w-0 flex-col text-left">
-            <PostHeader className="hidden border-b sm:flex" />
+          {/* post side: next to the cover it is exactly as tall as the cover,
+              and a long caption scrolls inside it */}
+          <div className="relative min-w-0 text-left">
+            <div className="flex flex-col sm:absolute sm:inset-0">
+              <PostHeader className="hidden border-b sm:flex" />
 
-            {/* phones: icons sit right under the photo, like the Instagram app */}
-            <PostActions className="flex px-4 pt-3 sm:hidden" />
+              {/* phones: icons sit right under the photo, like the Instagram app */}
+              <PostActions className="flex px-4 pt-3 sm:hidden" />
 
-            <div className="flex-1 px-4 pb-1 pt-2.5 sm:max-h-[330px] sm:overflow-y-auto sm:py-4 lg:max-h-none">
-              <PostCaption
-                title={latestIssue.title}
-                lines={latestIssue.caption}
-                hashtags={latestIssue.hashtags}
-              />
-            </div>
+              <div className="flex-1 px-4 pb-1 pt-2.5 sm:min-h-0 sm:overflow-y-auto sm:pb-8 sm:pt-4 sm:[mask-image:linear-gradient(to_bottom,black_calc(100%-32px),transparent)]">
+                <PostCaption
+                  emoji={latestIssue.emoji}
+                  title={latestIssue.title}
+                  lines={latestIssue.caption}
+                  hashtags={latestIssue.hashtags}
+                />
+              </div>
 
-            <div className="px-4 pb-4 pt-2 sm:border-t sm:border-black/[0.06] sm:pt-3">
-              <PostActions className="hidden sm:flex" />
-              <Link
-                href={instagramLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-block text-[12px] font-semibold text-slate-500 hover:text-slate-800 sm:mt-3"
-              >
-                인스타그램에서 전체 보기
-              </Link>
+              <div className="px-4 pb-4 pt-2 sm:border-t sm:border-black/[0.06] sm:pt-3">
+                <PostActions className="hidden sm:flex" />
+                <Link
+                  href={instagramLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block text-[12px] font-semibold text-slate-500 hover:text-slate-800 sm:mt-3"
+                >
+                  인스타그램에서 전체 보기
+                </Link>
+              </div>
             </div>
           </div>
         </article>
