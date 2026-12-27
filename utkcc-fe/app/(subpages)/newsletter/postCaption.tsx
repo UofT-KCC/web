@@ -2,8 +2,8 @@
 
 import { useState } from 'react';
 
-// Instagram-style caption: starts as a short preview that ends in "…", and
-// "더 보기" opens the rest.
+// Instagram-style caption: on phones it starts as a two-line preview with
+// "더 보기"; from `sm` up the full caption is always shown.
 export default function PostCaption({
   emoji,
   title,
@@ -16,54 +16,45 @@ export default function PostCaption({
   hashtags: string[];
 }) {
   const [expanded, setExpanded] = useState(false);
-  const [opening, ...rest] = lines;
-
-  const heading = (
-    <>
-      <span className="mr-1.5 font-semibold text-slate-900">utkccmedia</span>
-      {emoji} {title}
-    </>
-  );
 
   return (
     <div className="text-[13px] leading-[1.55] text-slate-800">
-      {expanded ? (
-        <div className="space-y-3">
-          <p className="break-keep">{heading}</p>
-          {lines.map(line => (
-            <p key={line} className="whitespace-pre-line break-keep">
-              {line}
-            </p>
-          ))}
-          <p className="flex flex-wrap gap-x-1.5 text-[#00376b]">
-            {hashtags.map(tag => (
-              <span key={tag}>{tag}</span>
-            ))}
+      {!expanded && (
+        <div className="sm:hidden">
+          <p className="line-clamp-2 break-keep">
+            <span className="mr-1.5 font-semibold text-slate-900">
+              utkccmedia
+            </span>
+            {emoji} {title} {lines[0]}
           </p>
-        </div>
-      ) : (
-        <>
-          {/* phones and narrow laptops, where space is tight: two lines */}
-          <p className="line-clamp-2 break-keep sm:hidden lg:line-clamp-2 xl:hidden">
-            {heading} {opening}
-          </p>
-
-          {/* otherwise there is room next to the cover for a little more */}
-          <div className="hidden space-y-3 sm:block lg:hidden xl:block">
-            <p className="break-keep">{heading}</p>
-            <p className="break-keep">{opening}</p>
-            <p className="line-clamp-3 break-keep">{rest.join(' ')}</p>
-          </div>
-
           <button
             type="button"
             onClick={() => setExpanded(true)}
-            className="mt-0.5 text-slate-500 hover:text-slate-800 sm:mt-1"
+            className="mt-0.5 text-slate-500 hover:text-slate-800"
           >
             더 보기
           </button>
-        </>
+        </div>
       )}
+
+      <div className={`space-y-3 ${expanded ? '' : 'hidden sm:block'}`}>
+        <p className="break-keep">
+          <span className="mr-1.5 font-semibold text-slate-900">
+            utkccmedia
+          </span>
+          {emoji} {title}
+        </p>
+        {lines.map(line => (
+          <p key={line} className="whitespace-pre-line break-keep">
+            {line}
+          </p>
+        ))}
+        <p className="flex flex-wrap gap-x-1.5 text-[#00376b]">
+          {hashtags.map(tag => (
+            <span key={tag}>{tag}</span>
+          ))}
+        </p>
+      </div>
     </div>
   );
 }
