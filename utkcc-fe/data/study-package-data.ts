@@ -132,8 +132,6 @@ export const rotmanPackageTiers: PackageTier[] = [
       'RSM260',
       'RSM270',
       'RSM332',
-      'RSM333',
-      'RSM225',
     ],
     pricing: [
       { label: 'Early Bird', price: '$65' },
@@ -160,8 +158,6 @@ export const rotmanPackageTiers: PackageTier[] = [
       'RSM260',
       'RSM270',
       'RSM332',
-      'RSM333',
-      'RSM225',
     ],
     pricing: [
       { label: 'Early Bird', price: '$90' },

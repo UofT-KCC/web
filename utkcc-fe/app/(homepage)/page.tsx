@@ -4,7 +4,7 @@ import { METADATA_SAVES } from '@/lib/metadata';
 import AboutHomeIntro from '../(subpages)/about/aboutHomeIntro';
 import ExecutivesHomeIntro from '../(subpages)/executives/executivesHomeIntro';
 import SponsorsHomeIntro from '../(subpages)/sponsors/sponsorsHomeIntro';
-import Resources from '../(subpages)/resources/page';
+import ResourcesHomeIntro from '../(subpages)/resources/resourcesHomeIntro';
 import Newsletter from '../(subpages)/newsletter/page';
 import EventsHomeIntro from '../(subpages)/events/eventsHomeIntro';
 
@@ -65,7 +65,7 @@ export default function Home() {
           {/* sponsors intro */}
           <SponsorsHomeIntro />
           {/* resources intro */}
-          <Resources />
+          <ResourcesHomeIntro />
           {/* newsletter intro */}
           <Newsletter />
         </div>
