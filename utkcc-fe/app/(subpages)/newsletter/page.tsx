@@ -13,21 +13,22 @@ const instagramLink = 'https://www.instagram.com/utkccmedia/';
 
 // Update this object each week when a new issue goes up.
 const latestIssue = {
-  emoji: '📚',
-  title: 'UTKCC NEWSLETTER | FINAL SEASON',
-  cover: '/assets/images/newsletter/final-season-cover.jpg',
-  coverAlt: '우리 함께 살아남아요... 시험기간 아이템 추천',
-  slideCount: 6,
+  emoji: '🎄',
+  title: '연말 소비 경제, 어떻게 달라지고 있을까요?',
+  cover: '/assets/images/newsletter/holiday-spending-cover.jpg',
+  coverAlt: '연말 소비 경제, 어떻게 달라지나',
+  slideCount: 9,
   // One entry per paragraph; '\n' starts a new line inside it.
   caption: [
-    '우리 함께 살아남아요... 🥹',
-    '끝나지 않는 시험과 쌓여가는 공부량에 지쳐가는 요즘, 다들 잘 버티고 계신가요?',
-    '이번 뉴스레터에서는 조금이라도 수월한 시험기간을 보내실 수 있도록 KCC 임원들의 시험기간 필수템을 모아봤습니다! 💙',
-    '🗓️ 효율적인 공부를 위한 어플 추천\n🎒 KCC 임원들의 What’s in my bag?\n⚡ 지친 순간을 위한 에너지 드링크 리뷰\n💗 Video Manager Jenny Ju 소개',
-    '얼마 남지 않은 이번 학기, 모두 조금만 더 힘내요! 공부도 중요하지만 충분한 수면과 건강 챙기는 것도 잊지 마세요.',
-    '모든 UofT 학생들의 성공적인 파이널을 UTKCC가 응원합니다! 🍀',
+    '설렘과 선물로 가득한 연말, 캐나다의 소비 트렌드에도 변화가 나타나고 있습니다. 🎁',
+    '캐나다의 연말 온라인 쇼핑 지출은 전년 대비 10.7% 증가했지만, 물가 상승에 대한 부담으로 소비자들은 더욱 신중한 소비를 이어가고 있습니다.',
+    '한편, 줄어드는 연말 소비 예산에도 불구하고 SNS와 연말 쇼핑 분위기는 충동구매를 유발하며 가계 경제에 부담을 줄 수 있습니다.',
+    '📌 이번 카드뉴스에서는',
+    '1. 캐나다의 변화하는 크리스마스 소비 트렌드\n2. 크리스마스 충동구매와 가계 경제\n에 대해 알아보았습니다.',
+    '소비 지출의 증가가 과연 경제 회복의 신호일까요? 그리고 비싼 선물이 정말 최고의 선물일까요?',
+    '소중한 사람들과 함께하는 연말, 계획적이고 현명한 소비로 따뜻하게 마무리하시길 바랍니다. ☃️🤍',
   ],
-  hashtags: ['#기말고사', '#종강', '#유학생', '#해외대학', '#토론토'],
+  hashtags: ['#크리스마스', '#연말', '#충동구매', '#연휴', '#토론토'],
 };
 
 function InstagramIcon({ className = 'h-4 w-4' }: { className?: string }) {
