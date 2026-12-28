@@ -1,8 +1,11 @@
 'use client';
 
 import { useState } from 'react';
+import ScrollCue from '@/components/scrollCue';
 import PageIntro from '@/components/pageIntro';
 import ResourcesShowcase, { type ResourceView } from './resourcesShowcase';
+import CourseMapDetails from './courseMapDetails';
+import StudyPackageDetails from './studyPackageDetails';
 
 const viewLabel: Record<ResourceView, string> = {
   'course-map': '코스맵',
@@ -10,14 +13,18 @@ const viewLabel: Record<ResourceView, string> = {
 };
 
 // Owns the 코스맵/족보 toggle so the slogan can follow the selected tab.
+// `detailed` adds the deeper sections that only the Resources page shows; the
+// home page renders the intro alone.
 export default function ResourcesSection({
   salesStatusText,
+  detailed = false,
 }: {
   salesStatusText: string;
+  detailed?: boolean;
 }) {
   const [view, setView] = useState<ResourceView>('course-map');
 
-  return (
+  const intro = (
     <PageIntro
       pageName="resources"
       childrenAlign="start"
@@ -50,5 +57,29 @@ export default function ResourcesSection({
     >
       <ResourcesShowcase view={view} onViewChange={setView} />
     </PageIntro>
+  );
+
+  if (!detailed) return intro;
+
+  // Switches the tab and brings the toggle back into view.
+  const showView = (next: ResourceView) => {
+    setView(next);
+    document.getElementById('resources')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  return (
+    <div className="flex w-full flex-col gap-y-24 lg:gap-y-32">
+      {intro}
+      <ScrollCue
+        key={view}
+        label={`${viewLabel[view]} 자세히 보기`}
+        targetId={`${view}-details`}
+      />
+      {view === 'course-map' ? (
+        <CourseMapDetails onShowPackages={() => showView('study-package')} />
+      ) : (
+        <StudyPackageDetails onShowCourseMap={() => showView('course-map')} />
+      )}
+    </div>
   );
 }

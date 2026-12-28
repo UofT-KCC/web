@@ -14,8 +14,8 @@ import {
   PackageTier,
 } from '@/data/study-package-data';
 
-const courseMapOrderForm = 'https://forms.gle/Pfpnsi2QbAFQoBNN9';
-const studyPackageInquiryLink =
+export const courseMapOrderForm = 'https://forms.gle/Pfpnsi2QbAFQoBNN9';
+export const studyPackageInquiryLink =
   'https://docs.google.com/forms/d/e/1FAIpQLSflNDJzGPK2-ODnNtDWMNevMpBqjLEHBjbrqG1NkWqOCH9hjA/viewform';
 
 export type ResourceView = 'course-map' | 'study-package';
@@ -187,7 +187,7 @@ function CourseMapPanel() {
   );
 }
 
-const studyPackageTierOptions = [
+export const studyPackageTierOptions = [
   { key: 'half', label: '한 학기 과목', tier: individualCourseTiers[0] },
   { key: 'year', label: '한 해 과목', tier: individualCourseTiers[1] },
   { key: 'first-year', label: '1학년 패키지', tier: rotmanPackageTiers[0] },
@@ -491,7 +491,7 @@ function CheckIcon() {
   );
 }
 
-function ArrowUpRightIcon({ className = 'h-4 w-4' }: { className?: string }) {
+export function ArrowUpRightIcon({ className = 'h-4 w-4' }: { className?: string }) {
   return (
     <svg
       aria-hidden="true"
