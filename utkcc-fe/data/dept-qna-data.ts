@@ -44,14 +44,18 @@ export const deptQuestionForm = {
  * 설정 방법 (폼 응답 시트에서):
  * 1. scripts/dept-qna-notify.gs를 시트의 Apps Script에 붙여넣고 setup을 한 번
  *    실행합니다. 부서 탭, "알림 이메일" 탭, "공개" 탭이 만들어집니다.
- * 2. 파일 → 공유 → 웹에 게시 → "공개" 탭만 고르고 형식은 CSV → 게시.
- *    나온 링크를 아래 csvUrl에 넣어주세요.
+ * 2. 파일 → 공유 → 웹에 게시 → "게시된 콘텐츠 및 설정"에서 "전체 문서"를 끄고
+ *    "공개" 탭만 체크 → 게시 시작. 위쪽에서 "공개" 탭과 CSV를 고르면 나오는
+ *    링크를 아래 csvUrl에 넣어주세요.
+ *    ⚠️ "전체 문서"로 게시하면 답하지 않은 질문과 디렉 이메일까지 공개됩니다.
  *    "공개" 탭만 게시하므로 답하지 않은 질문은 밖으로 나가지 않습니다.
  *
  * csvUrl이 비어 있으면 아래 deptQnaList만 보여집니다.
  */
 export const deptQnaSheet = {
-  csvUrl: '', // 예: 'https://docs.google.com/spreadsheets/d/e/XXXX/pub?gid=123&single=true&output=csv'
+  // gid는 "공개" 탭입니다. 링크를 바꿀 때 gid가 빠지면 폼 응답 탭을 읽게 됩니다.
+  csvUrl:
+    'https://docs.google.com/spreadsheets/d/e/2PACX-1vSVD6wxVZTx50oy3t3p9vCw4JFtouOxTc3u5KxY5-7hdleT0h8pbjTkj4E61eeAePmSFR7ZZ85U-0eH/pub?gid=1044943734&single=true&output=csv',
 };
 
 /** Q&A 탭에서 고를 수 있는 부서. key는 executives-data의 deptList와 같습니다. */
