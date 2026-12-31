@@ -176,7 +176,7 @@ function TermsSheet({
         </div>
 
         <dl className="divide-y divide-slate-100 overflow-y-auto px-6 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
-          {terms.map(({ label, important, text, items, excluded }) => (
+          {terms.map(({ label, important, text, english, items, excluded }) => (
             <div key={label} className="py-4">
               <dt className="text-[11px] font-bold text-slate-400">{label}</dt>
               {items && (
@@ -207,6 +207,14 @@ function TermsSheet({
                     </strong>
                   )}
                   {text}
+                </dd>
+              )}
+              {english && (
+                <dd
+                  lang="en"
+                  className="mt-1.5 text-[13px] leading-relaxed text-slate-500"
+                >
+                  {english}
                 </dd>
               )}
             </div>

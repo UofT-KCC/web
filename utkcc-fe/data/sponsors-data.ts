@@ -25,6 +25,8 @@ export type SponsorTerm = {
   items?: string[];
   important?: string;
   text?: string;
+  /** 같은 내용의 영어 문구. 한국어 아래에 작게 표시돼요. */
+  english?: string;
   excluded?: boolean;
 };
 
@@ -207,7 +209,7 @@ export const sponsorData: {
     discount: '20%',
     discountScope: 'Eligible Dishes',
     benefitNote: 'UTKCC × Haidilao',
-    benefitDetail: '유효한 디지털 멤버십 카드 제시',
+    benefitDetail: '유효한 멤버십 카드·신분증 제시',
     address: '237 Yonge St.',
     lat: 43.6545889,
     lng: -79.3799613,
@@ -237,9 +239,11 @@ export const sponsorData: {
       },
       {
         label: '이용 방법',
+        // Haidilao's own wording, in both languages. Don't reword it.
         important:
-          '결제 전에 이름이 적힌 유효한 UTKCC × Haidilao 디지털 멤버십 카드를 반드시 보여주세요.',
-        text: '요청하면 이름이 같은 유효한 신분증도 함께 보여줘야 해요.',
+          '결제 전, 유효한 UTKCC × 하이디라오 디지털 멤버십 카드와 카드에 적힌 이름과 동일한 신분증을 함께 제시해 주세요.',
+        english:
+          'Members must present a valid UTKCC × Haidilao digital membership card and a valid ID bearing the same name before payment.',
       },
     ],
   },
