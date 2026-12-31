@@ -202,7 +202,7 @@ function TermsSheet({
                   }`}
                 >
                   {important && (
-                    <strong className="font-medium text-kcc-theme">
+                    <strong className="font-medium text-slate-950">
                       {important}{' '}
                     </strong>
                   )}
